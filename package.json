@@ -1,0 +1,25 @@
+{
+  "name": "yadec-growth-os",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "type-check": "turbo type-check",
+    "test": "turbo test",
+    "db:generate": "npm run --prefix packages/prisma generate",
+    "db:push": "npm run --prefix packages/prisma db:push",
+    "db:migrate": "npm run --prefix packages/prisma migrate",
+    "db:seed": "npm run --prefix packages/prisma seed"
+  },
+  "devDependencies": {
+    "turbo": "^2.4.4",
+    "typescript": "^5.7.3",
+    "prettier": "^3.5.2"
+  },
+  "packageManager": "npm@10.8.2"
+}

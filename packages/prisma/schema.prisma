@@ -1,0 +1,1009 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ═══════════════════════════════════════════════════════════
+// TENANT & AUTH
+// ═══════════════════════════════════════════════════════════
+
+model Tenant {
+  id                  String       @id @default(uuid()) @db.Uuid
+  name                String
+  slug                String       @unique
+  domain              String?      @unique
+  logo                String?
+  currency            String       @default("XOF")
+  timezone            String       @default("Africa/Abidjan")
+  locale              String       @default("fr")
+  plan                PlanType     @default(TRIAL)
+  status              TenantStatus @default(ACTIVE)
+  settings            Json?
+  onboardingCompleted Boolean      @default(false)
+  trialEndsAt         DateTime?
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  users           User[]
+  accounts        Account[]
+  contacts        Contact[]
+  campaigns       Campaign[]
+  channels        Channel[]
+  interactions    Interaction[]
+  leads           Lead[]
+  opportunities   Opportunity[]
+  sales           Sale[]
+  transactions    Transaction[]
+  segments        Segment[]
+  scores          Score[]
+  touchpoints     AttributionTouchpoint[]
+  forecasts       Forecast[]
+  recommendations Recommendation[]
+  actions         GrowthAction[]
+  workflows       Workflow[]
+  connectors      Connector[]
+  auditLogs       AuditLog[]
+  objectives      Objective[]
+  contents        Content[]
+  kpiAlerts       KpiAlert[]
+
+  @@index([slug])
+  @@map("tenants")
+}
+
+enum PlanType {
+  TRIAL
+  STARTER
+  GROWTH
+  ENTERPRISE
+}
+
+enum TenantStatus {
+  ACTIVE
+  SUSPENDED
+  CHURNED
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  tenantId     String     @db.Uuid
+  email        String
+  passwordHash String
+  firstName    String
+  lastName     String
+  avatar       String?
+  role         UserRole   @default(ANALYST)
+  status       UserStatus @default(ACTIVE)
+  mfaEnabled   Boolean    @default(false)
+  mfaSecret    String?
+  lastLoginAt  DateTime?
+  preferences  Json?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  tenant          Tenant           @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  refreshTokens   RefreshToken[]
+  auditLogs       AuditLog[]
+  assignedActions GrowthAction[]   @relation("ActionAssignee")
+  createdActions  GrowthAction[]   @relation("ActionCreator")
+  copilotSessions CopilotSession[]
+
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@map("users")
+}
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  CMO
+  DG
+  COMMERCIAL_DIR
+  DIGITAL_MANAGER
+  ANALYST
+  VIEWER
+}
+
+enum UserStatus {
+  ACTIVE
+  INVITED
+  DISABLED
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  token     String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// ═══════════════════════════════════════════════════════════
+// DATA HUB & CUSTOMER 360
+// ═══════════════════════════════════════════════════════════
+
+model Account {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @db.Uuid
+  externalId    String?
+  name          String
+  industry      String?
+  size          CompanySize?
+  website       String?
+  country       String?
+  city          String?
+  region        String?
+  annualRevenue Decimal?      @db.Decimal(15, 2)
+  status        AccountStatus @default(ACTIVE)
+  dataQuality   Float?        @default(0)
+  metadata      Json?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  tenant        Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contacts      Contact[]
+  opportunities Opportunity[]
+  sales         Sale[]
+  interactions  Interaction[]
+
+  @@unique([tenantId, externalId])
+  @@index([tenantId])
+  @@index([tenantId, name])
+  @@map("accounts")
+}
+
+enum CompanySize {
+  MICRO
+  SMALL
+  MEDIUM
+  LARGE
+  ENTERPRISE
+}
+
+enum AccountStatus {
+  PROSPECT
+  ACTIVE
+  INACTIVE
+  CHURNED
+}
+
+model Contact {
+  id                    String    @id @default(uuid()) @db.Uuid
+  tenantId              String    @db.Uuid
+  accountId             String?   @db.Uuid
+  externalId            String?
+  email                 String?
+  phone                 String?
+  firstName             String?
+  lastName              String?
+  jobTitle              String?
+  source                String?
+  consentEmail          Boolean   @default(false)
+  consentSms            Boolean   @default(false)
+  consentWhatsapp       Boolean   @default(false)
+  engagementScore       Float?    @default(0)
+  revenuePotentialScore Float?    @default(0)
+  churnRiskScore        Float?    @default(0)
+  upsellPotential       Float?    @default(0)
+  dataQuality           Float?    @default(0)
+  lastActivityAt        DateTime?
+  metadata              Json?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  tenant             Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account            Account?                @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  interactions       Interaction[]
+  leads              Lead[]
+  scores             Score[]
+  touchpoints        AttributionTouchpoint[]
+  segmentMemberships SegmentMembership[]
+
+  @@unique([tenantId, externalId])
+  @@unique([tenantId, email])
+  @@index([tenantId])
+  @@index([tenantId, accountId])
+  @@index([tenantId, engagementScore])
+  @@map("contacts")
+}
+
+model Interaction {
+  id         String          @id @default(uuid()) @db.Uuid
+  tenantId   String          @db.Uuid
+  contactId  String?         @db.Uuid
+  accountId  String?         @db.Uuid
+  campaignId String?         @db.Uuid
+  channelId  String?         @db.Uuid
+  contentId  String?         @db.Uuid
+  type       InteractionType
+  source     String
+  action     String
+  properties Json?
+  revenue    Decimal?        @db.Decimal(15, 2)
+  occurredAt DateTime
+  createdAt  DateTime        @default(now())
+
+  tenant      Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact     Contact?                @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  account     Account?                @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  campaign    Campaign?               @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  channel     Channel?                @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  content     Content?                @relation(fields: [contentId], references: [id], onDelete: SetNull)
+  touchpoints AttributionTouchpoint[]
+
+  @@index([tenantId, occurredAt])
+  @@index([tenantId, contactId])
+  @@index([tenantId, campaignId])
+  @@index([tenantId, type])
+  @@map("interactions")
+}
+
+enum InteractionType {
+  EMAIL_SENT
+  EMAIL_OPENED
+  EMAIL_CLICKED
+  AD_IMPRESSION
+  AD_CLICK
+  PAGE_VIEW
+  FORM_SUBMISSION
+  MEETING
+  CALL
+  WHATSAPP_MESSAGE
+  SMS
+  SOCIAL_ENGAGEMENT
+  CONTENT_DOWNLOAD
+  WEBINAR_ATTENDANCE
+  PURCHASE
+  SUPPORT_TICKET
+  CUSTOM
+}
+
+// ═══════════════════════════════════════════════════════════
+// REVENUE PIPELINE
+// ═══════════════════════════════════════════════════════════
+
+model Lead {
+  id          String     @id @default(uuid()) @db.Uuid
+  tenantId    String     @db.Uuid
+  contactId   String     @db.Uuid
+  campaignId  String?    @db.Uuid
+  channelId   String?    @db.Uuid
+  status      LeadStatus @default(NEW)
+  score       Float?     @default(0)
+  source      String?
+  qualifiedAt DateTime?
+  convertedAt DateTime?
+  metadata    Json?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact     Contact      @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  campaign    Campaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  channel     Channel?     @relation(fields: [channelId], references: [id], onDelete: SetNull)
+  opportunity Opportunity?
+
+  @@index([tenantId, status])
+  @@index([tenantId, createdAt])
+  @@map("leads")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  MQL
+  SQL
+  CONVERTED
+  LOST
+  DISQUALIFIED
+}
+
+model Opportunity {
+  id                String            @id @default(uuid()) @db.Uuid
+  tenantId          String            @db.Uuid
+  accountId         String?           @db.Uuid
+  leadId            String?           @unique @db.Uuid
+  externalId        String?
+  name              String
+  amount            Decimal           @db.Decimal(15, 2)
+  currency          String            @default("XOF")
+  stage             OpportunityStage  @default(PROSPECTING)
+  probability       Float?            @default(0)
+  expectedCloseDate DateTime?
+  actualCloseDate   DateTime?
+  owner             String?
+  source            OpportunitySource @default(MARKETING)
+  lostReason        String?
+  metadata          Json?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  tenant      Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  account     Account?                @relation(fields: [accountId], references: [id], onDelete: SetNull)
+  lead        Lead?                   @relation(fields: [leadId], references: [id], onDelete: SetNull)
+  sales       Sale[]
+  touchpoints AttributionTouchpoint[]
+
+  @@unique([tenantId, externalId])
+  @@index([tenantId, stage])
+  @@index([tenantId, expectedCloseDate])
+  @@index([tenantId, createdAt])
+  @@map("opportunities")
+}
+
+enum OpportunityStage {
+  PROSPECTING
+  QUALIFICATION
+  PROPOSAL
+  NEGOTIATION
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+enum OpportunitySource {
+  MARKETING
+  SALES
+  REFERRAL
+  PARTNER
+  ORGANIC
+}
+
+model Sale {
+  id            String   @id @default(uuid()) @db.Uuid
+  tenantId      String   @db.Uuid
+  opportunityId String?  @db.Uuid
+  accountId     String   @db.Uuid
+  amount        Decimal  @db.Decimal(15, 2)
+  currency      String   @default("XOF")
+  saleDate      DateTime
+  product       String?
+  category      String?
+  isRecurring   Boolean  @default(false)
+  metadata      Json?
+  createdAt     DateTime @default(now())
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  opportunity  Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  account      Account       @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([tenantId, saleDate])
+  @@index([tenantId, accountId])
+  @@map("sales")
+}
+
+model Transaction {
+  id         String          @id @default(uuid()) @db.Uuid
+  tenantId   String          @db.Uuid
+  saleId     String?         @db.Uuid
+  amount     Decimal         @db.Decimal(15, 2)
+  currency   String          @default("XOF")
+  type       TransactionType
+  reference  String?
+  occurredAt DateTime
+  metadata   Json?
+  createdAt  DateTime        @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  sale   Sale?  @relation(fields: [saleId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, occurredAt])
+  @@map("transactions")
+}
+
+enum TransactionType {
+  INVOICE
+  PAYMENT
+  REFUND
+  CREDIT_NOTE
+}
+
+// ═══════════════════════════════════════════════════════════
+// ATTRIBUTION ENGINE
+// ═══════════════════════════════════════════════════════════
+
+model AttributionTouchpoint {
+  id                String             @id @default(uuid()) @db.Uuid
+  tenantId          String             @db.Uuid
+  contactId         String?            @db.Uuid
+  opportunityId     String?            @db.Uuid
+  interactionId     String?            @db.Uuid
+  campaignId        String?            @db.Uuid
+  channelId         String?            @db.Uuid
+  model             AttributionModel
+  position          TouchpointPosition
+  weight            Float
+  attributedRevenue Decimal?           @db.Decimal(15, 2)
+  occurredAt        DateTime
+  calculatedAt      DateTime           @default(now())
+  metadata          Json?
+
+  tenant      Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact     Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  opportunity Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+  interaction Interaction? @relation(fields: [interactionId], references: [id], onDelete: SetNull)
+  campaign    Campaign?    @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  channel     Channel?     @relation(fields: [channelId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, model])
+  @@index([tenantId, campaignId])
+  @@index([tenantId, channelId])
+  @@index([tenantId, occurredAt])
+  @@map("attribution_touchpoints")
+}
+
+enum AttributionModel {
+  FIRST_TOUCH
+  LAST_TOUCH
+  LINEAR
+  WEIGHTED
+  MULTI_TOUCH
+}
+
+enum TouchpointPosition {
+  FIRST
+  MIDDLE
+  LAST
+  ONLY
+}
+
+// ═══════════════════════════════════════════════════════════
+// CAMPAIGNS & CHANNELS
+// ═══════════════════════════════════════════════════════════
+
+model Campaign {
+  id                String             @id @default(uuid()) @db.Uuid
+  tenantId          String             @db.Uuid
+  externalId        String?
+  name              String
+  type              CampaignType
+  status            CampaignStatus     @default(DRAFT)
+  objective         CampaignObjective?
+  budget            Decimal?           @db.Decimal(15, 2)
+  budgetSpent       Decimal?           @db.Decimal(15, 2) @default(0)
+  currency          String             @default("XOF")
+  startDate         DateTime?
+  endDate           DateTime?
+  targetRevenue     Decimal?           @db.Decimal(15, 2)
+  targetLeads       Int?
+  targetConversions Int?
+  owner             String?
+  tags              String[]
+  metadata          Json?
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+  tenant       Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  channels     CampaignChannel[]
+  interactions Interaction[]
+  leads        Lead[]
+  touchpoints  AttributionTouchpoint[]
+  contents     Content[]
+
+  @@unique([tenantId, externalId])
+  @@index([tenantId, status])
+  @@index([tenantId, startDate])
+  @@map("campaigns")
+}
+
+enum CampaignType {
+  EMAIL
+  PAID_SOCIAL
+  PAID_SEARCH
+  ORGANIC_SOCIAL
+  CONTENT
+  EVENT
+  WEBINAR
+  WHATSAPP
+  SMS
+  REFERRAL
+  MULTI_CHANNEL
+}
+
+enum CampaignStatus {
+  DRAFT
+  SCHEDULED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+
+enum CampaignObjective {
+  REVENUE
+  PIPELINE
+  LEADS
+  CONVERSION
+  AWARENESS
+  ENGAGEMENT
+  RETENTION
+}
+
+model Channel {
+  id        String      @id @default(uuid()) @db.Uuid
+  tenantId  String      @db.Uuid
+  name      String
+  type      ChannelType
+  isActive  Boolean     @default(true)
+  metadata  Json?
+  createdAt DateTime    @default(now())
+
+  tenant       Tenant                  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  campaigns    CampaignChannel[]
+  interactions Interaction[]
+  leads        Lead[]
+  touchpoints  AttributionTouchpoint[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@map("channels")
+}
+
+enum ChannelType {
+  EMAIL
+  META_ADS
+  GOOGLE_ADS
+  LINKEDIN_ADS
+  ORGANIC_SEARCH
+  ORGANIC_SOCIAL
+  DIRECT
+  REFERRAL
+  WHATSAPP
+  SMS
+  EVENTS
+  CONTENT
+  PARTNER
+}
+
+model CampaignChannel {
+  id         String @id @default(uuid()) @db.Uuid
+  campaignId String @db.Uuid
+  channelId  String @db.Uuid
+
+  campaign Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  channel  Channel  @relation(fields: [channelId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, channelId])
+  @@map("campaign_channels")
+}
+
+model Content {
+  id         String      @id @default(uuid()) @db.Uuid
+  tenantId   String      @db.Uuid
+  campaignId String?     @db.Uuid
+  title      String
+  type       ContentType
+  url        String?
+  metadata   Json?
+  createdAt  DateTime    @default(now())
+
+  tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  campaign     Campaign?     @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  interactions Interaction[]
+
+  @@index([tenantId])
+  @@map("contents")
+}
+
+enum ContentType {
+  BLOG_POST
+  LANDING_PAGE
+  EMAIL_TEMPLATE
+  AD_CREATIVE
+  VIDEO
+  WEBINAR
+  WHITEPAPER
+  SOCIAL_POST
+  CASE_STUDY
+}
+
+// ═══════════════════════════════════════════════════════════
+// SEGMENTS & SCORING
+// ═══════════════════════════════════════════════════════════
+
+model Segment {
+  id             String      @id @default(uuid()) @db.Uuid
+  tenantId       String      @db.Uuid
+  name           String
+  description    String?
+  type           SegmentType
+  rules          Json
+  contactCount   Int         @default(0)
+  isActive       Boolean     @default(true)
+  lastComputedAt DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  tenant  Tenant              @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  members SegmentMembership[]
+
+  @@unique([tenantId, name])
+  @@index([tenantId])
+  @@map("segments")
+}
+
+enum SegmentType {
+  DYNAMIC
+  STATIC
+  PREDICTIVE
+}
+
+model SegmentMembership {
+  id        String   @id @default(uuid()) @db.Uuid
+  segmentId String   @db.Uuid
+  contactId String   @db.Uuid
+  addedAt   DateTime @default(now())
+
+  segment Segment @relation(fields: [segmentId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@unique([segmentId, contactId])
+  @@map("segment_memberships")
+}
+
+model Score {
+  id         String    @id @default(uuid()) @db.Uuid
+  tenantId   String    @db.Uuid
+  contactId  String    @db.Uuid
+  type       ScoreType
+  value      Float
+  factors    Json?
+  computedAt DateTime  @default(now())
+
+  tenant  Tenant  @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, contactId, type])
+  @@index([tenantId, type, value])
+  @@map("scores")
+}
+
+enum ScoreType {
+  ENGAGEMENT
+  REVENUE_POTENTIAL
+  CHURN_RISK
+  UPSELL_POTENTIAL
+  LEAD_SCORE
+}
+
+// ═══════════════════════════════════════════════════════════
+// FORECAST
+// ═══════════════════════════════════════════════════════════
+
+model Forecast {
+  id          String           @id @default(uuid()) @db.Uuid
+  tenantId    String           @db.Uuid
+  type        ForecastType
+  scenario    ForecastScenario
+  periodStart DateTime
+  periodEnd   DateTime
+  predicted   Decimal          @db.Decimal(15, 2)
+  actual      Decimal?         @db.Decimal(15, 2)
+  confidence  Float?
+  factors     Json?
+  metadata    Json?
+  computedAt  DateTime         @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, type, periodStart])
+  @@map("forecasts")
+}
+
+enum ForecastType {
+  REVENUE
+  PIPELINE
+  LEADS
+  CONVERSIONS
+}
+
+enum ForecastScenario {
+  CONSERVATIVE
+  PROBABLE
+  OPTIMISTIC
+}
+
+// ═══════════════════════════════════════════════════════════
+// RECOMMENDATIONS & ACTIONS
+// ═══════════════════════════════════════════════════════════
+
+model Recommendation {
+  id              String               @id @default(uuid()) @db.Uuid
+  tenantId        String               @db.Uuid
+  type            RecommendationType
+  title           String
+  description     String
+  impact          Decimal?             @db.Decimal(15, 2)
+  confidence      Float?
+  effort          EffortLevel
+  priority        Int                  @default(0)
+  status          RecommendationStatus @default(PENDING)
+  factors         Json
+  suggestedAction Json?
+  expiresAt       DateTime?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  tenant  Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  actions GrowthAction[]
+
+  @@index([tenantId, status])
+  @@index([tenantId, priority])
+  @@map("recommendations")
+}
+
+enum RecommendationType {
+  BUDGET_REALLOCATION
+  CAMPAIGN_OPTIMIZATION
+  SEGMENT_ACTIVATION
+  CHURN_PREVENTION
+  UPSELL_OPPORTUNITY
+  CHANNEL_EXPANSION
+  CONTENT_OPTIMIZATION
+  LEAD_NURTURING
+  PIPELINE_ACCELERATION
+}
+
+enum RecommendationStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum EffortLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model GrowthAction {
+  id               String       @id @default(uuid()) @db.Uuid
+  tenantId         String       @db.Uuid
+  recommendationId String?      @db.Uuid
+  assigneeId       String?      @db.Uuid
+  creatorId        String?      @db.Uuid
+  title            String
+  description      String?
+  status           ActionStatus @default(TO_DECIDE)
+  expectedImpact   Decimal?     @db.Decimal(15, 2)
+  actualImpact     Decimal?     @db.Decimal(15, 2)
+  dueDate          DateTime?
+  completedAt      DateTime?
+  comments         Json?
+  metadata         Json?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  tenant         Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  recommendation Recommendation? @relation(fields: [recommendationId], references: [id], onDelete: SetNull)
+  assignee       User?           @relation("ActionAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  creator        User?           @relation("ActionCreator", fields: [creatorId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, status])
+  @@index([tenantId, assigneeId])
+  @@map("growth_actions")
+}
+
+enum ActionStatus {
+  TO_DECIDE
+  APPROVED
+  IN_PROGRESS
+  MEASURING
+  COMPLETED
+  CANCELLED
+}
+
+// ═══════════════════════════════════════════════════════════
+// AI COPILOT
+// ═══════════════════════════════════════════════════════════
+
+model CopilotSession {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  title     String?
+  messages  Json
+  context   Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@map("copilot_sessions")
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTOMATION & WORKFLOWS
+// ═══════════════════════════════════════════════════════════
+
+model Workflow {
+  id             String         @id @default(uuid()) @db.Uuid
+  tenantId       String         @db.Uuid
+  name           String
+  description    String?
+  type           WorkflowType
+  trigger        Json
+  steps          Json
+  status         WorkflowStatus @default(DRAFT)
+  executionCount Int            @default(0)
+  lastExecutedAt DateTime?
+  metadata       Json?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, status])
+  @@map("workflows")
+}
+
+enum WorkflowType {
+  NURTURING
+  REACTIVATION
+  SCORING
+  NOTIFICATION
+  SYNC
+  CUSTOM
+}
+
+enum WorkflowStatus {
+  DRAFT
+  ACTIVE
+  PAUSED
+  ARCHIVED
+}
+
+// ═══════════════════════════════════════════════════════════
+// CONNECTORS & DATA INTEGRATION
+// ═══════════════════════════════════════════════════════════
+
+model Connector {
+  id             String          @id @default(uuid()) @db.Uuid
+  tenantId       String          @db.Uuid
+  type           ConnectorType
+  name           String
+  status         ConnectorStatus @default(DISCONNECTED)
+  config         Json?
+  lastSyncAt     DateTime?
+  lastSyncStatus SyncStatus?
+  syncFrequency  String?
+  errorCount     Int             @default(0)
+  metadata       Json?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  tenant   Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  syncLogs SyncLog[]
+
+  @@unique([tenantId, type])
+  @@index([tenantId])
+  @@map("connectors")
+}
+
+enum ConnectorType {
+  HUBSPOT
+  ZOHO
+  SALESFORCE
+  META_ADS
+  GOOGLE_ADS
+  LINKEDIN_ADS
+  GA4
+  BREVO
+  WHATSAPP_BUSINESS
+  N8N
+  CSV_IMPORT
+}
+
+enum ConnectorStatus {
+  CONNECTED
+  DISCONNECTED
+  ERROR
+  SYNCING
+}
+
+enum SyncStatus {
+  SUCCESS
+  PARTIAL
+  FAILED
+}
+
+model SyncLog {
+  id               String     @id @default(uuid()) @db.Uuid
+  connectorId      String     @db.Uuid
+  status           SyncStatus
+  recordsProcessed Int        @default(0)
+  recordsFailed    Int        @default(0)
+  duration         Int?
+  errorDetails     Json?
+  startedAt        DateTime
+  completedAt      DateTime?
+
+  connector Connector @relation(fields: [connectorId], references: [id], onDelete: Cascade)
+
+  @@index([connectorId, startedAt])
+  @@map("sync_logs")
+}
+
+// ═══════════════════════════════════════════════════════════
+// GOVERNANCE & AUDIT
+// ═══════════════════════════════════════════════════════════
+
+model Objective {
+  id          String        @id @default(uuid()) @db.Uuid
+  tenantId    String        @db.Uuid
+  type        ObjectiveType
+  target      Decimal       @db.Decimal(15, 2)
+  currency    String        @default("XOF")
+  periodStart DateTime
+  periodEnd   DateTime
+  metadata    Json?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, type, periodStart])
+  @@map("objectives")
+}
+
+enum ObjectiveType {
+  REVENUE
+  PIPELINE
+  LEADS
+  CONVERSION_RATE
+  CAC
+  LTV
+  ROI
+}
+
+model KpiAlert {
+  id              String    @id @default(uuid()) @db.Uuid
+  tenantId        String    @db.Uuid
+  kpiName         String
+  condition       String
+  threshold       Float
+  currentValue    Float?
+  isActive        Boolean   @default(true)
+  lastTriggeredAt DateTime?
+  metadata        Json?
+  createdAt       DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId, isActive])
+  @@map("kpi_alerts")
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  tenantId  String   @db.Uuid
+  userId    String?  @db.Uuid
+  action    String
+  entity    String
+  entityId  String?  @db.Uuid
+  before    Json?
+  after     Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user   User?  @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId, createdAt])
+  @@index([tenantId, entity, entityId])
+  @@index([tenantId, userId])
+  @@map("audit_logs")
+}

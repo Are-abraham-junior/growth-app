@@ -1,0 +1,46 @@
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import { env } from './config/env.js';
+import { attachRequestId, requestLogger } from './middleware/request-logger.middleware.js';
+import { errorHandler } from './middleware/error-handler.middleware.js';
+import { authRoutes } from './modules/auth/auth.routes.js';
+import { usersRoutes } from './modules/users/users.routes.js';
+import { adminRoutes } from './modules/admin/admin.routes.js';
+
+export function createApp() {
+  const app = express();
+
+  // Basic security and request parsing
+  app.use(helmet());
+  app.use(
+    cors({
+      origin: env.CORS_ORIGIN,
+      credentials: true,
+    })
+  );
+  app.use(express.json());
+  app.use(express.urlencoded({ extended: true }));
+  app.use(attachRequestId);
+  app.use(requestLogger);
+
+  // Health check endpoint
+  app.get('/health', (_req, res) => {
+    res.json({
+      status: 'healthy',
+      app: 'YADEC Growth OS™ API',
+      version: '1.0.0',
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  // API v1 routes
+  app.use('/api/v1/auth', authRoutes);
+  app.use('/api/v1/users', usersRoutes);
+  app.use('/api/v1/admin', adminRoutes);
+
+  // Global Error Handler
+  app.use(errorHandler);
+
+  return app;
+}

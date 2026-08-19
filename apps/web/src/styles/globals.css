@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-surface: #FFF9EE;
+    --text-primary: #1D1C15;
+    --color-terracotta: #9F4122;
+    --color-growth-olive: #556500;
+    --color-oceanic-teal: #326578;
+  }
+
+  body {
+    background-color: #FFF9EE;
+    color: #1D1C15;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #DDC0B8;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #89726B;
+  }
+}
+
+@layer components {
+  /* Luminous Horizon Glass Panels */
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #E8E2D7;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid #E8E2D7;
+    box-shadow: 0 10px 30px rgba(159, 65, 34, 0.04);
+  }
+
+  .glass-dropdown {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid #DDC0B8;
+    box-shadow: 0 16px 36px rgba(29, 28, 21, 0.08);
+  }
+
+  /* Primary Action Pill CTA */
+  .btn-primary {
+    background: linear-gradient(135deg, #9F4122 0%, #B84E2B 100%);
+    color: #FFFFFF;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(159, 65, 34, 0.25);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(159, 65, 34, 0.35);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0px);
+  }
+
+  /* Glass / Secondary Button */
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid #DDC0B8;
+    color: #56423C;
+    border-radius: 9999px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: #F3EDE2;
+    color: #1D1C15;
+    border-color: #89726B;
+  }
+
+  /* Growth / Success Pill Button */
+  .btn-success {
+    background: #556500;
+    color: #FFFFFF;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 4px 14px rgba(85, 101, 0, 0.25);
+    transition: all 0.2s ease;
+  }
+
+  .btn-success:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(85, 101, 0, 0.35);
+  }
+}
