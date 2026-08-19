@@ -3,13 +3,10 @@ import { Link } from 'react-router-dom';
 import {
   Users,
   ShieldCheck,
-  Activity,
   UserPlus,
-  ArrowUpRight,
   Sparkles,
   Server,
   Layers,
-  Clock,
 } from 'lucide-react';
 import { Card } from '../../components/ui/Card.js';
 import { Button } from '../../components/ui/Button.js';
@@ -163,86 +160,35 @@ export const AdminDashboardPage: React.FC = () => {
         </Card>
       </div>
 
-      {/* Main Sections: Role Breakdown & Activity Feed */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Roles Distribution */}
-        <Card variant="glass" padding="lg" className="lg:col-span-1 space-y-4">
-          <div className="flex items-center justify-between border-b border-surface-container-highest pb-3">
-            <div className="flex items-center gap-2 font-bold text-base text-on-surface">
-              <Layers className="w-4 h-4 text-primary" />
-              <span>Répartition par Rôles</span>
-            </div>
+      {/* Roles Distribution Section */}
+      <Card variant="glass" padding="lg" className="space-y-5">
+        <div className="flex items-center justify-between border-b border-surface-container-highest pb-3">
+          <div className="flex items-center gap-2 font-bold text-base text-on-surface">
+            <Layers className="w-4 h-4 text-primary" />
+            <span>Répartition des Utilisateurs par Rôles</span>
           </div>
+          <span className="text-xs text-on-surface-variant font-mono">
+            {metrics?.totalUsers || 0} compte(s) au total
+          </span>
+        </div>
 
-          <div className="space-y-3">
-            {Object.values(UserRole).map((role) => {
-              const count = metrics?.usersByRole?.[role] || 0;
-              return (
-                <div
-                  key={role}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-surface-container/60 hover:bg-surface-container transition-colors"
-                >
-                  <RoleBadge role={role} />
-                  <span className="font-mono text-sm font-bold text-on-surface">
-                    {count}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </Card>
-
-        {/* Recent Activity Audit Stream */}
-        <Card variant="glass" padding="lg" className="lg:col-span-2 space-y-4">
-          <div className="flex items-center justify-between border-b border-surface-container-highest pb-3">
-            <div className="flex items-center gap-2 font-bold text-base text-on-surface">
-              <Activity className="w-4 h-4 text-primary" />
-              <span>Journal d'Activité & Audit</span>
-            </div>
-            <span className="text-xs text-on-surface-variant font-mono">
-              Traçabilité en direct
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            {isLoading ? (
-              <div className="text-center py-8 text-xs text-on-surface-variant">
-                Chargement des logs d'audit...
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.CMO].map((role) => {
+            const count = metrics?.usersByRole?.[role] || 0;
+            return (
+              <div
+                key={role}
+                className="flex items-center justify-between p-4 rounded-2xl bg-surface-lowest/80 border border-outline-variant/40 hover:border-primary/30 transition-all shadow-sm"
+              >
+                <RoleBadge role={role} />
+                <span className="font-mono text-lg font-extrabold text-on-surface">
+                  {count}
+                </span>
               </div>
-            ) : metrics?.recentActivity && metrics.recentActivity.length > 0 ? (
-              metrics.recentActivity.map((log) => (
-                <div
-                  key={log.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-surface-lowest/80 border border-outline-variant/40 text-xs"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface font-bold text-[10px] font-mono">
-                      LOG
-                    </div>
-                    <div>
-                      <div className="font-bold text-on-surface">
-                        {log.action} • <span className="font-normal text-on-surface-variant">{log.entity}</span>
-                      </div>
-                      <div className="text-[11px] text-on-surface-variant/80">
-                        {log.user ? `${log.user.name} (${log.user.email})` : 'Système'}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1.5 text-on-surface-variant font-mono text-[11px]">
-                    <Clock className="w-3 h-3" />
-                    <span>{new Date(log.createdAt).toLocaleTimeString('fr-FR')}</span>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <div className="text-center py-8 text-xs text-on-surface-variant">
-                Aucune activité enregistrée pour le moment.
-              </div>
-            )}
-          </div>
-        </Card>
-      </div>
+            );
+          })}
+        </div>
+      </Card>
     </div>
   );
 };

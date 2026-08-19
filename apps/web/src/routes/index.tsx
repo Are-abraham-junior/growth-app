@@ -7,6 +7,9 @@ import { SetupWizardPage } from '../features/auth/SetupWizardPage.js';
 import { AdminDashboardPage } from '../features/admin/AdminDashboardPage.js';
 import { UserManagementPage } from '../features/admin/UserManagementPage.js';
 import { UserProfilePage } from '../features/admin/UserProfilePage.js';
+import { GrowthCommandCenterPage } from '../features/command-center/GrowthCommandCenterPage.js';
+import { DataHubPage } from '../features/data-hub/DataHubPage.js';
+import { Customer360DetailPage } from '../features/data-hub/Customer360DetailPage.js';
 import { UserRole } from '@yadec/shared';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -20,7 +23,7 @@ const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) =
 const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const user = useAuthStore((state) => state.user);
   if (!user || (user.role !== UserRole.SUPER_ADMIN && user.role !== UserRole.ADMIN)) {
-    return <Navigate to="/admin/profile" replace />;
+    return <Navigate to="/command-center" replace />;
   }
   return <>{children}</>;
 };
@@ -47,7 +50,19 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        element: <Navigate to="/admin" replace />,
+        element: <Navigate to="/command-center" replace />,
+      },
+      {
+        path: 'command-center',
+        element: <GrowthCommandCenterPage />,
+      },
+      {
+        path: 'data-hub',
+        element: <DataHubPage />,
+      },
+      {
+        path: 'data-hub/customers/:id',
+        element: <Customer360DetailPage />,
       },
       {
         path: 'admin',
@@ -72,7 +87,7 @@ export const router = createBrowserRouter([
       // Catch-all
       {
         path: '*',
-        element: <Navigate to="/admin" replace />,
+        element: <Navigate to="/command-center" replace />,
       },
     ],
   },

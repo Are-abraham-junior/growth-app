@@ -8,3 +8,13 @@ build
 *.log
 coverage
 .DS_Store
+
+# Cahiers des charges & Spécifications
+CAHIER_DES_CHARGES*
+cahier_des_charges*
+*cahier*
+
+# Walkthroughs & Documentation temporaire
+WALKTHROUGH*
+walkthrough*
+*walkthrough*.md

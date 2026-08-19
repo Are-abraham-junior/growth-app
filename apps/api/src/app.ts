@@ -7,6 +7,8 @@ import { errorHandler } from './middleware/error-handler.middleware.js';
 import { authRoutes } from './modules/auth/auth.routes.js';
 import { usersRoutes } from './modules/users/users.routes.js';
 import { adminRoutes } from './modules/admin/admin.routes.js';
+import { commandCenterRoutes } from './modules/command-center/command-center.routes.js';
+import { dataHubRoutes } from './modules/data-hub/data-hub.routes.js';
 
 export function createApp() {
   const app = express();
@@ -38,6 +40,8 @@ export function createApp() {
   app.use('/api/v1/auth', authRoutes);
   app.use('/api/v1/users', usersRoutes);
   app.use('/api/v1/admin', adminRoutes);
+  app.use('/api/v1/command-center', commandCenterRoutes);
+  app.use('/api/v1/data-hub', dataHubRoutes);
 
   // Global Error Handler
   app.use(errorHandler);

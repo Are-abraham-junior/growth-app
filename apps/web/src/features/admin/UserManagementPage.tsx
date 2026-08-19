@@ -229,11 +229,7 @@ export const UserManagementPage: React.FC = () => {
             <option value="">Tous les rôles</option>
             <option value={UserRole.SUPER_ADMIN}>Super Admin</option>
             <option value={UserRole.ADMIN}>Admin</option>
-            <option value={UserRole.CMO}>CMO (Dir. Marketing)</option>
-            <option value={UserRole.DG}>DG (Dir. Général)</option>
-            <option value={UserRole.COMMERCIAL_DIR}>Dir. Commercial</option>
-            <option value={UserRole.DIGITAL_MANAGER}>Resp. Digital</option>
-            <option value={UserRole.ANALYST}>Analyste</option>
+            <option value={UserRole.CMO}>CMO (Directeur Marketing)</option>
           </select>
 
           <select
@@ -430,11 +426,7 @@ export const UserManagementPage: React.FC = () => {
             >
               <option value={UserRole.CMO}>CMO — Directeur Marketing (Pilotage complet)</option>
               <option value={UserRole.ADMIN}>Admin — Administrateur Organisation</option>
-              <option value={UserRole.DG}>DG — Directeur Général (Consultation Stratégique)</option>
-              <option value={UserRole.COMMERCIAL_DIR}>Directeur Commercial (Pipeline & CRM)</option>
-              <option value={UserRole.DIGITAL_MANAGER}>Responsable Digital (Campagnes & Automation)</option>
-              <option value={UserRole.ANALYST}>Analyste Marketing (Rapports & Data Hub)</option>
-              <option value={UserRole.SUPER_ADMIN}>Super Administrateur (Tous droits)</option>
+              <option value={UserRole.SUPER_ADMIN}>Super Admin — Super Administrateur (Tous droits)</option>
             </select>
           </div>
 
@@ -496,10 +488,6 @@ export const UserManagementPage: React.FC = () => {
               <option value={UserRole.SUPER_ADMIN}>Super Admin</option>
               <option value={UserRole.ADMIN}>Admin</option>
               <option value={UserRole.CMO}>CMO (Directeur Marketing)</option>
-              <option value={UserRole.DG}>DG (Directeur Général)</option>
-              <option value={UserRole.COMMERCIAL_DIR}>Directeur Commercial</option>
-              <option value={UserRole.DIGITAL_MANAGER}>Responsable Digital</option>
-              <option value={UserRole.ANALYST}>Analyste</option>
             </select>
           </div>
 

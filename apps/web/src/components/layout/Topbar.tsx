@@ -7,7 +7,7 @@ export const Topbar: React.FC = () => {
   const user = useAuthStore((state) => state.user);
 
   return (
-    <header className="h-16 bg-surface/85 backdrop-blur-md border-b border-outline-variant/50 fixed top-0 right-0 left-64 z-20 px-8 flex items-center justify-between">
+    <header className="h-16 bg-surface/90 backdrop-blur-md border-b border-outline-variant/50 sticky top-0 w-full z-20 px-6 sm:px-8 flex items-center justify-between">
       {/* Left: Organization context & Badges */}
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 text-xs font-semibold text-on-surface">

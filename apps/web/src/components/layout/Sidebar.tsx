@@ -26,7 +26,7 @@ export const Sidebar: React.FC = () => {
     user?.role === UserRole.SUPER_ADMIN || user?.role === UserRole.ADMIN;
 
   return (
-    <aside className="w-64 bg-surface-container/95 border-r border-outline-variant/60 flex flex-col h-screen fixed left-0 top-0 z-30 transition-all duration-300 backdrop-blur-md">
+    <aside className="w-64 bg-surface-container/95 border-r border-outline-variant/60 flex flex-col h-screen sticky top-0 shrink-0 z-30 transition-all duration-300 backdrop-blur-md">
       {/* Brand Header */}
       <div className="p-5 border-b border-surface-container-highest/60 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -98,21 +98,39 @@ export const Sidebar: React.FC = () => {
             1. Pilotage Stratégique
           </div>
           <div className="space-y-1">
-            <div className="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm text-on-surface-variant/70 cursor-not-allowed hover:bg-surface-container-highest/30">
+            <NavLink
+              to="/command-center"
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                  isActive
+                    ? 'bg-primary text-white font-bold shadow-sm'
+                    : 'text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface'
+                }`
+              }
+            >
               <div className="flex items-center gap-3">
-                <BarChart3 className="w-4 h-4 text-primary" />
+                <BarChart3 className="w-4 h-4" />
                 <span>Command Center™</span>
               </div>
-              <span className="text-[9px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant font-mono">MVP</span>
-            </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+            </NavLink>
 
-            <div className="flex items-center justify-between px-3.5 py-2 rounded-xl text-sm text-on-surface-variant/70 cursor-not-allowed hover:bg-surface-container-highest/30">
+            <NavLink
+              to="/data-hub"
+              className={({ isActive }) =>
+                `flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 ${
+                  isActive
+                    ? 'bg-primary text-white font-bold shadow-sm'
+                    : 'text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface'
+                }`
+              }
+            >
               <div className="flex items-center gap-3">
-                <Users className="w-4 h-4 text-secondary" />
+                <Users className="w-4 h-4" />
                 <span>Customer 360™</span>
               </div>
-              <span className="text-[9px] bg-surface-container-highest px-1.5 py-0.5 rounded text-on-surface-variant font-mono">MVP</span>
-            </div>
+              <ChevronRight className="w-3.5 h-3.5 opacity-60" />
+            </NavLink>
           </div>
         </div>
 
