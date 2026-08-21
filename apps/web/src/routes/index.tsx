@@ -10,6 +10,9 @@ import { UserProfilePage } from '../features/admin/UserProfilePage.js';
 import { GrowthCommandCenterPage } from '../features/command-center/GrowthCommandCenterPage.js';
 import { DataHubPage } from '../features/data-hub/DataHubPage.js';
 import { Customer360DetailPage } from '../features/data-hub/Customer360DetailPage.js';
+import { AttributionEnginePage } from '../features/attribution/AttributionEnginePage.js';
+import { RevenueForecastPage } from '../features/forecast/RevenueForecastPage.js';
+import { CopilotActionCenterPage } from '../features/copilot/CopilotActionCenterPage.js';
 import { UserRole } from '@yadec/shared';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -63,6 +66,22 @@ export const router = createBrowserRouter([
       {
         path: 'data-hub/customers/:id',
         element: <Customer360DetailPage />,
+      },
+      {
+        path: 'attribution',
+        element: <AttributionEnginePage />,
+      },
+      {
+        path: 'forecast',
+        element: <RevenueForecastPage />,
+      },
+      {
+        path: 'copilot',
+        element: <CopilotActionCenterPage />,
+      },
+      {
+        path: 'actions',
+        element: <CopilotActionCenterPage />,
       },
       {
         path: 'admin',

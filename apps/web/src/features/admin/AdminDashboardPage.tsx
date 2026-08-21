@@ -49,7 +49,7 @@ export const AdminDashboardPage: React.FC = () => {
               Bienvenue, {user?.firstName} {user?.lastName}
             </h1>
             <p className="text-sm text-on-surface-variant mt-1.5 max-w-2xl">
-              Pilotez les utilisateurs, les rôles stratégiques (<span className="font-semibold text-primary">Super Admin</span>, <span className="font-semibold text-primary">Admin</span>, <span className="font-semibold text-secondary">CMO</span>) et supervisez la gouvernance multi-tenant de YADEC Growth OS™.
+              Pilotez les utilisateurs, les rôles stratégiques (<span className="font-semibold text-primary">Super Admin</span>, <span className="font-semibold text-primary">Admin</span>, <span className="font-semibold text-secondary">CMO</span>) et supervisez la gouvernance multi-tenant de YADEC Growth OS.
             </p>
           </div>
 

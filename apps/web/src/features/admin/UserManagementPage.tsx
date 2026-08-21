@@ -377,7 +377,7 @@ export const UserManagementPage: React.FC = () => {
         isOpen={isCreateModalOpen}
         onClose={() => setIsCreateModalOpen(false)}
         title="Ajouter un nouvel utilisateur"
-        description="Créez un compte et définissez ses prérogatives sur YADEC Growth OS™"
+        description="Créez un compte et définissez ses prérogatives sur YADEC Growth OS"
       >
         <form onSubmit={handleCreateSubmit} className="space-y-4">
           <div className="grid grid-cols-2 gap-4">

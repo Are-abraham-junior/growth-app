@@ -93,7 +93,7 @@ export const DataHubPage: React.FC = () => {
               Socle de Données Unifié & Fiches Clients 360°
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-              Data Hub & Customer 360™
+              Data Hub & Customer 360
             </h1>
             <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
               Point de convergence de l'ensemble des interactions omnicanales, transactions ERP, campagnes publicitaires et scores prédictifs.

@@ -18,6 +18,8 @@ import {
   MetaLogo,
   WhatsAppLogo,
   SageLogo,
+  BrevoLogo,
+  GoogleAnalyticsLogo,
 } from '../../../components/icons/BrandLogos.js';
 
 export const ConnectorsTab: React.FC = () => {
@@ -66,6 +68,10 @@ export const ConnectorsTab: React.FC = () => {
         return <WhatsAppLogo size={28} />;
       case 'sage_erp':
         return <SageLogo size={28} />;
+      case 'brevo':
+        return <BrevoLogo size={28} />;
+      case 'google_analytics':
+        return <GoogleAnalyticsLogo size={28} />;
       default:
         return <Database className="w-7 h-7 text-primary" />;
     }

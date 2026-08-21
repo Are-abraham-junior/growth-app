@@ -55,7 +55,7 @@ export const Customer360DetailPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="text-center py-20 font-mono text-xs text-on-surface-variant">
-        Chargement de la fiche unifiée Customer 360™...
+        Chargement de la fiche unifiée Customer 360...
       </div>
     );
   }

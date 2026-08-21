@@ -23,13 +23,15 @@ import {
   Zap,
 } from 'lucide-react';
 import {
-  AreaChart,
+  ComposedChart,
   Area,
+  Line,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
+  ReferenceLine,
 } from 'recharts';
 import gsap from 'gsap';
 import { Card } from '../../components/ui/Card.js';
@@ -98,7 +100,7 @@ export const GrowthCommandCenterPage: React.FC = () => {
             Cockpit Stratégique Direction Marketing & Générale
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
-            Growth Command Center™
+            Growth Command Center
           </h1>
           <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
             Pilotage unifié du chiffre d'affaires, mesure d'écart à l'objectif et arbitrage des leviers de croissance en temps réel.
@@ -336,8 +338,8 @@ export const GrowthCommandCenterPage: React.FC = () => {
 
       {/* 4. Main Section: Trajectory Chart & Channels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Trajectory Multi-Scénarios (Recharts with Smooth Bézier) */}
-        <Card variant="glass" padding="lg" className="animate-hero lg:col-span-2 space-y-5 bg-white/95">
+        {/* Trajectory Multi-Scénarios (Recharts with Smooth Bézier & High Contrast Tooltip) */}
+        <Card variant="glass" padding="lg" className="animate-hero lg:col-span-2 space-y-5 bg-white/95 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-highest pb-4">
             <div>
               <div className="flex items-center gap-2 font-bold text-lg text-on-surface">
@@ -351,70 +353,126 @@ export const GrowthCommandCenterPage: React.FC = () => {
 
             <div className="flex items-center gap-4 text-xs font-mono font-bold">
               <div className="flex items-center gap-1.5 text-primary">
-                <span className="w-3 h-3 rounded-full bg-primary" />
-                <span>Réel</span>
+                <span className="w-3 h-1 bg-primary rounded-full" />
+                <span>Réel Encaissé</span>
               </div>
-              <div className="flex items-center gap-1.5 text-tertiary">
-                <span className="w-3 h-3 rounded-full bg-tertiary" />
+              <div className="flex items-center gap-1.5 text-secondary">
+                <span className="w-3 h-1 bg-secondary rounded-full" />
                 <span>Forecast IA</span>
               </div>
-              <div className="flex items-center gap-1.5 text-outline">
-                <span className="w-3 h-0.5 border-t-2 border-dashed border-outline" />
+              <div className="flex items-center gap-1.5 text-on-surface-variant">
+                <span className="w-3 h-0.5 border-t-2 border-dashed border-outline-variant" />
                 <span>Objectif</span>
               </div>
             </div>
           </div>
 
-          {/* Area Chart Container */}
+          {/* Area / Composed Chart Container */}
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
+              <ComposedChart
                 data={data?.monthlyTrajectory || []}
                 margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
               >
                 <defs>
-                  <linearGradient id="actualGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#9F4122" stopOpacity={0.35} />
+                  <linearGradient id="actualCcGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#9F4122" stopOpacity={0.25} />
                     <stop offset="95%" stopColor="#9F4122" stopOpacity={0.0} />
                   </linearGradient>
-                  <linearGradient id="forecastGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#326578" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#326578" stopOpacity={0.0} />
+                  <linearGradient id="forecastCcGradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#556500" stopOpacity={0.20} />
+                    <stop offset="95%" stopColor="#556500" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E8E2D7" vertical={false} />
+
+                <CartesianGrid strokeDasharray="3 3" stroke="#e0e2d5" vertical={false} />
                 <XAxis
                   dataKey="month"
                   tickLine={false}
                   axisLine={{ stroke: '#DDC0B8' }}
-                  tick={{ fill: '#56423C', fontSize: 11, fontFamily: 'Plus Jakarta Sans' }}
+                  tick={{ fill: '#575850', fontSize: 11, fontWeight: 600 }}
                 />
                 <YAxis
                   tickLine={false}
                   axisLine={{ stroke: '#DDC0B8' }}
-                  tick={{ fill: '#56423C', fontSize: 11, fontFamily: 'JetBrains Mono' }}
+                  tick={{ fill: '#575850', fontSize: 11, fontWeight: 600, fontFamily: 'JetBrains Mono' }}
                   tickFormatter={(val) => `${val}M`}
                 />
+
+                {/* High Contrast Pure White Tooltip */}
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (active && payload && payload.length) {
+                      const item = payload[0]?.payload;
+                      const actual = item?.actual;
+                      const forecast = item?.forecast;
+                      const target = item?.target;
+                      const isCurrent = String(label).includes('En cours');
+                      const isForecastOnly = actual === null || actual === undefined;
+
+                      const variance = isForecastOnly
+                        ? Number((forecast - target).toFixed(1))
+                        : Number((actual - target).toFixed(1));
+
                       return (
-                        <div className="bg-inverse-surface text-inverse-on-surface p-3 rounded-xl shadow-xl text-xs font-mono space-y-1.5 border border-outline/30">
-                          <div className="font-bold font-sans text-sm text-primary-fixed">
-                            {label} 2026
+                        <div className="bg-white/98 backdrop-blur-md p-4 rounded-2xl border border-outline-variant/80 shadow-2xl space-y-2.5 min-w-[240px] text-on-surface animate-in fade-in zoom-in-95 duration-150">
+                          <div className="flex items-center justify-between border-b border-surface-container-highest/80 pb-2">
+                            <span className="font-extrabold text-sm text-on-surface font-mono">
+                              {label} 2026
+                            </span>
+                            <span
+                              className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                                isForecastOnly
+                                  ? 'bg-secondary-container text-secondary-on-container border border-secondary/30'
+                                  : isCurrent
+                                  ? 'bg-primary-fixed text-primary border border-primary/30'
+                                  : 'bg-primary-fixed text-primary-on-container border border-primary/20'
+                              }`}
+                            >
+                              {isForecastOnly ? '● Forecast IA' : isCurrent ? '⏳ En Cours' : '✓ Encaissé'}
+                            </span>
                           </div>
-                          {payload.map((entry: any, i: number) => (
-                            <div key={i} className="flex justify-between gap-4">
-                              <span style={{ color: entry.color }}>{entry.name} :</span>
-                              <span className="font-bold">
-                                {entry.value !== null && entry.value !== undefined
-                                  ? `${entry.value} M FCFA`
-                                  : 'N/A'}
+
+                          <div className="space-y-1.5 text-xs font-mono">
+                            {actual !== null && actual !== undefined && (
+                              <div className="flex items-center justify-between bg-primary-fixed/30 p-2 rounded-xl border border-primary/20">
+                                <span className="font-bold text-primary flex items-center gap-1.5">
+                                  <span className="w-2 h-2 rounded-full bg-primary" />
+                                  CA Réel Encaissé :
+                                </span>
+                                <span className="font-extrabold text-primary text-sm">
+                                  {actual} M FCFA
+                                </span>
+                              </div>
+                            )}
+
+                            {forecast !== null && forecast !== undefined && (
+                              <div className="flex items-center justify-between bg-secondary-container/40 p-2 rounded-xl border border-secondary/30">
+                                <span className="font-bold text-secondary flex items-center gap-1.5">
+                                  <span className="w-2 h-2 rounded-full bg-secondary" />
+                                  Prévision IA :
+                                </span>
+                                <span className="font-extrabold text-secondary text-sm">
+                                  {forecast} M FCFA
+                                </span>
+                              </div>
+                            )}
+
+                            <div className="flex items-center justify-between text-on-surface-variant px-1 border-t border-surface-container-highest/60 pt-1.5 text-[11px]">
+                              <span>Objectif Quota :</span>
+                              <span className="font-bold text-on-surface">{target} M FCFA</span>
+                            </div>
+
+                            <div className="flex items-center justify-between px-1 text-[11px]">
+                              <span>Écart vs Objectif :</span>
+                              <span
+                                className={`font-extrabold ${
+                                  variance >= 0 ? 'text-secondary font-bold' : 'text-semantic-error font-bold'
+                                }`}
+                              >
+                                {variance >= 0 ? `+${variance}` : variance} M FCFA
                               </span>
                             </div>
-                          ))}
-                          <div className="text-[9px] text-inverse-on-surface/60 pt-1 border-t border-outline/40">
-                            Source : Sage ERP + Forecast YADEC™
                           </div>
                         </div>
                       );
@@ -422,6 +480,22 @@ export const GrowthCommandCenterPage: React.FC = () => {
                     return null;
                   }}
                 />
+
+                {/* Reference Line for Today */}
+                <ReferenceLine
+                  x="Août (En cours)"
+                  stroke="#9F4122"
+                  strokeDasharray="3 3"
+                  label={{
+                    value: 'Mois Actuel',
+                    position: 'insideTopRight',
+                    fill: '#9F4122',
+                    fontSize: 10,
+                    fontWeight: 700,
+                  }}
+                />
+
+                {/* Actual Area and Line */}
                 <Area
                   type="monotone"
                   dataKey="actual"
@@ -429,28 +503,31 @@ export const GrowthCommandCenterPage: React.FC = () => {
                   stroke="#9F4122"
                   strokeWidth={3}
                   fillOpacity={1}
-                  fill="url(#actualGradient)"
+                  fill="url(#actualCcGradient)"
                 />
-                <Area
+
+                {/* Forecast Line */}
+                <Line
                   type="monotone"
                   dataKey="forecast"
                   name="Prévision IA"
-                  stroke="#326578"
-                  strokeWidth={2}
+                  stroke="#556500"
+                  strokeWidth={2.5}
                   strokeDasharray="4 4"
-                  fillOpacity={1}
-                  fill="url(#forecastGradient)"
+                  dot={{ r: 3.5, fill: '#556500', stroke: '#ffffff', strokeWidth: 1.5 }}
                 />
-                <Area
+
+                {/* Target Line */}
+                <Line
                   type="monotone"
                   dataKey="target"
                   name="Objectif Budgétaire"
-                  stroke="#89726B"
-                  strokeWidth={2}
-                  strokeDasharray="2 2"
-                  fill="none"
+                  stroke="#77786F"
+                  strokeWidth={1.5}
+                  strokeDasharray="3 3"
+                  dot={false}
                 />
-              </AreaChart>
+              </ComposedChart>
             </ResponsiveContainer>
           </div>
         </Card>
@@ -612,7 +689,7 @@ export const GrowthCommandCenterPage: React.FC = () => {
                 <div>
                   <h3 className="font-bold text-base text-on-surface">Drill-Down & Traçabilité</h3>
                   <p className="text-xs text-on-surface-variant font-mono">
-                    Critère de transparence YADEC™
+                    Critère de transparence YADEC
                   </p>
                 </div>
               </div>
@@ -702,7 +779,7 @@ export const GrowthCommandCenterPage: React.FC = () => {
       <Modal
         isOpen={isExportModalOpen}
         onClose={() => setIsExportModalOpen(false)}
-        title="Synthèse Stratégique CODIR — YADEC Growth OS™"
+        title="Synthèse Stratégique CODIR — YADEC Growth OS"
         description="Génération instantanée du rapport exécutif pour le Comité de Direction"
         maxWidth="lg"
       >

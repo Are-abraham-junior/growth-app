@@ -156,7 +156,7 @@ export const UserProfilePage: React.FC = () => {
                     <TrendingUp className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-on-surface">Architecte de Croissance™ (CMO) :</span>{' '}
+                    <span className="font-bold text-on-surface">Architecte de Croissance (CMO) :</span>{' '}
                     <span className="text-on-surface-variant">Pilotage du revenu, moteur d'attribution et validation des actions IA.</span>
                   </div>
                 </>

@@ -70,6 +70,52 @@ export const SageLogo: React.FC<LogoProps> = ({ className = 'w-6 h-6', size = 24
   </svg>
 );
 
+export const BrevoLogo: React.FC<LogoProps> = ({ className = 'w-6 h-6', size = 24 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <rect width="24" height="24" rx="6" fill="#008060" />
+    <path
+      d="M7 6H13C15.2 6 17 7.8 17 10C17 11.3 16.4 12.4 15.4 13.1C16.8 13.9 17.8 15.3 17.8 17C17.8 19.2 16 21 13.8 21H7V6ZM10.2 9.2V11.8H12.8C13.5 11.8 14.1 11.2 14.1 10.5C14.1 9.8 13.5 9.2 12.8 9.2H10.2ZM10.2 14.8V17.8H13.4C14.2 17.8 14.9 17.1 14.9 16.3C14.9 15.5 14.2 14.8 13.4 14.8H10.2Z"
+      fill="#FFFFFF"
+    />
+  </svg>
+);
+
+export const GoogleAnalyticsLogo: React.FC<LogoProps> = ({ className = 'w-6 h-6', size = 24 }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path
+      d="M21.5 18.5C21.5 20.43 19.93 22 18 22C16.07 22 14.5 20.43 14.5 18.5C14.5 16.57 16.07 15 18 15C19.93 15 21.5 16.57 21.5 18.5Z"
+      fill="#E37400"
+    />
+    <path
+      d="M12.5 18.5C12.5 20.43 10.93 22 9 22C7.07 22 5.5 20.43 5.5 18.5V9.5C5.5 7.57 7.07 6 9 6C10.93 6 12.5 7.57 12.5 9.5V18.5Z"
+      fill="#F9AB00"
+    />
+    <path
+      d="M3.5 18.5C3.5 20.43 1.93 22 0 22V15C1.93 15 3.5 16.57 3.5 18.5Z"
+      fill="#E37400"
+      transform="translate(2.5, 0)"
+    />
+    <path
+      d="M21.5 9.5C21.5 11.43 19.93 13 18 13C16.07 13 14.5 11.43 14.5 9.5V5.5C14.5 3.57 16.07 2 18 2C19.93 2 21.5 3.57 21.5 5.5V9.5Z"
+      fill="#F9AB00"
+    />
+  </svg>
+);
+
 export const GoogleAdsLogo: React.FC<LogoProps> = ({ className = 'w-6 h-6', size = 24 }) => (
   <svg
     width={size}

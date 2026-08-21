@@ -95,7 +95,7 @@ export const SetupWizardPage: React.FC = () => {
           Y
         </div>
         <h1 className="text-3xl font-extrabold text-on-surface tracking-tight">
-          YADEC Growth OS™
+          YADEC Growth OS
         </h1>
         <p className="text-sm text-on-surface-variant mt-1 font-medium">
           Assistant de configuration initiale — Création du Super Administrateur
@@ -291,7 +291,7 @@ export const SetupWizardPage: React.FC = () => {
       </Card>
 
       <div className="mt-8 text-xs text-on-surface-variant font-mono">
-        YADEC Consulting • Architecte de Croissance™ • Version 1.0
+        YADEC Consulting • Architecte de Croissance • Version 1.0
       </div>
     </div>
   );

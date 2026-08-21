@@ -9,6 +9,9 @@ import { usersRoutes } from './modules/users/users.routes.js';
 import { adminRoutes } from './modules/admin/admin.routes.js';
 import { commandCenterRoutes } from './modules/command-center/command-center.routes.js';
 import { dataHubRoutes } from './modules/data-hub/data-hub.routes.js';
+import { attributionRoutes } from './modules/attribution/attribution.routes.js';
+import { forecastRoutes } from './modules/forecast/forecast.routes.js';
+import { copilotRoutes } from './modules/copilot/copilot.routes.js';
 
 export function createApp() {
   const app = express();
@@ -30,7 +33,7 @@ export function createApp() {
   app.get('/health', (_req, res) => {
     res.json({
       status: 'healthy',
-      app: 'YADEC Growth OS™ API',
+      app: 'YADEC Growth OS API',
       version: '1.0.0',
       timestamp: new Date().toISOString(),
     });
@@ -42,6 +45,9 @@ export function createApp() {
   app.use('/api/v1/admin', adminRoutes);
   app.use('/api/v1/command-center', commandCenterRoutes);
   app.use('/api/v1/data-hub', dataHubRoutes);
+  app.use('/api/v1/attribution', attributionRoutes);
+  app.use('/api/v1/forecast', forecastRoutes);
+  app.use('/api/v1/copilot', copilotRoutes);
 
   // Global Error Handler
   app.use(errorHandler);

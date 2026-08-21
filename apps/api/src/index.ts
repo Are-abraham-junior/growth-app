@@ -9,7 +9,7 @@ async function bootstrap() {
   const app = createApp();
 
   app.listen(env.PORT, () => {
-    logger.info(`🚀 YADEC Growth OS™ API démarrée sur le port ${env.PORT} [ENV: ${env.NODE_ENV}]`);
+    logger.info(`🚀 YADEC Growth OS API démarrée sur le port ${env.PORT} [ENV: ${env.NODE_ENV}]`);
     logger.info(`📡 Health Check: http://localhost:${env.PORT}/health`);
     logger.info(`🔐 Auth API: http://localhost:${env.PORT}/api/v1/auth`);
   });
