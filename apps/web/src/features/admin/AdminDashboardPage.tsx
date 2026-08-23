@@ -38,17 +38,17 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-300">
       {/* Welcome Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-surface-container via-surface-container-low to-primary-fixed/30 border border-outline-variant p-8 shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-surface-container via-surface-container-low to-primary-fixed/30 border border-[#E8E8EC] p-8 shadow-sm">
         <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-fixed text-primary text-xs font-bold uppercase tracking-wider mb-3 font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/8 text-primary text-xs font-bold uppercase tracking-wider mb-3 font-mono">
               <ShieldCheck className="w-3.5 h-3.5" />
               Cockpit d'Administration Générale
             </div>
-            <h1 className="text-3xl font-extrabold text-on-surface tracking-tight">
+            <h1 className="text-3xl font-bold text-[#0A0A0A] tracking-tight">
               Bienvenue, {user?.firstName} {user?.lastName}
             </h1>
-            <p className="text-sm text-on-surface-variant mt-1.5 max-w-2xl">
+            <p className="text-sm text-[#6B6B6B] mt-1.5 max-w-2xl">
               Pilotez les utilisateurs, les rôles stratégiques (<span className="font-semibold text-primary">Super Admin</span>, <span className="font-semibold text-primary">Admin</span>, <span className="font-semibold text-secondary">CMO</span>) et supervisez la gouvernance multi-tenant de YADEC Growth OS.
             </p>
           </div>
@@ -64,7 +64,7 @@ export const AdminDashboardPage: React.FC = () => {
       </div>
 
       {error && (
-        <div className="p-4 rounded-2xl bg-semantic-error-container text-semantic-on-error-container text-sm font-medium">
+        <div className="p-4 rounded-[12px] bg-[#EF4444]/10 text-[#EF4444] text-sm font-medium">
           {error}
         </div>
       )}
@@ -74,18 +74,18 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Total Users */}
         <Card variant="glass" padding="lg" className="relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant font-mono">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
               Total Utilisateurs
             </span>
-            <div className="w-9 h-9 rounded-xl bg-primary-fixed text-primary flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[8px] bg-primary/8 text-primary flex items-center justify-center">
               <Users className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-4">
-            <div className="text-3xl font-black text-on-surface font-mono">
+            <div className="text-3xl font-black text-[#0A0A0A] font-mono">
               {isLoading ? '...' : metrics?.totalUsers || 0}
             </div>
-            <div className="text-xs text-on-surface-variant mt-1 flex items-center gap-1.5">
+            <div className="text-xs text-[#6B6B6B] mt-1 flex items-center gap-1.5">
               <span className="text-secondary font-bold">
                 {metrics?.activeUsers || 0} actifs
               </span>
@@ -97,21 +97,21 @@ export const AdminDashboardPage: React.FC = () => {
         {/* Super Admins & Admins */}
         <Card variant="glass" padding="lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant font-mono">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
               Administrateurs
             </span>
-            <div className="w-9 h-9 rounded-xl bg-primary text-white flex items-center justify-center shadow-sm">
+            <div className="w-9 h-9 rounded-[8px] bg-primary text-white flex items-center justify-center shadow-sm">
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-4">
-            <div className="text-3xl font-black text-on-surface font-mono">
+            <div className="text-3xl font-black text-[#0A0A0A] font-mono">
               {isLoading
                 ? '...'
                 : (metrics?.usersByRole?.[UserRole.SUPER_ADMIN] || 0) +
                   (metrics?.usersByRole?.[UserRole.ADMIN] || 0)}
             </div>
-            <div className="text-xs text-on-surface-variant mt-1">
+            <div className="text-xs text-[#6B6B6B] mt-1">
               {(metrics?.usersByRole?.[UserRole.SUPER_ADMIN] || 0)} Super Admin •{' '}
               {(metrics?.usersByRole?.[UserRole.ADMIN] || 0)} Admin
             </div>
@@ -121,15 +121,15 @@ export const AdminDashboardPage: React.FC = () => {
         {/* CMO / Directions Marketing */}
         <Card variant="glass" padding="lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant font-mono">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
               Direction Marketing / CMO
             </span>
-            <div className="w-9 h-9 rounded-xl bg-secondary-container text-secondary flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[8px] bg-[#20970B]/10 text-secondary flex items-center justify-center">
               <Sparkles className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-4">
-            <div className="text-3xl font-black text-on-surface font-mono">
+            <div className="text-3xl font-black text-[#0A0A0A] font-mono">
               {isLoading ? '...' : metrics?.usersByRole?.[UserRole.CMO] || 0}
             </div>
             <div className="text-xs text-secondary font-semibold mt-1">
@@ -141,19 +141,19 @@ export const AdminDashboardPage: React.FC = () => {
         {/* System Health */}
         <Card variant="glass" padding="lg">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant font-mono">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#6B6B6B] font-mono">
               État du Système
             </span>
-            <div className="w-9 h-9 rounded-xl bg-tertiary-fixed text-tertiary flex items-center justify-center">
+            <div className="w-9 h-9 rounded-[8px] bg-[#F59E0B]/10 text-tertiary flex items-center justify-center">
               <Server className="w-5 h-5" />
             </div>
           </div>
           <div className="mt-4">
-            <div className="text-xl font-bold text-on-surface flex items-center gap-2">
+            <div className="text-xl font-bold text-[#0A0A0A] flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-semantic-success animate-pulse" />
               Opérationnel
             </div>
-            <div className="text-xs text-on-surface-variant mt-1 font-mono">
+            <div className="text-xs text-[#6B6B6B] mt-1 font-mono">
               PostgreSQL • Multi-tenant RLS
             </div>
           </div>
@@ -163,11 +163,11 @@ export const AdminDashboardPage: React.FC = () => {
       {/* Roles Distribution Section */}
       <Card variant="glass" padding="lg" className="space-y-5">
         <div className="flex items-center justify-between border-b border-surface-container-highest pb-3">
-          <div className="flex items-center gap-2 font-bold text-base text-on-surface">
+          <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A]">
             <Layers className="w-4 h-4 text-primary" />
             <span>Répartition des Utilisateurs par Rôles</span>
           </div>
-          <span className="text-xs text-on-surface-variant font-mono">
+          <span className="text-xs text-[#6B6B6B] font-mono">
             {metrics?.totalUsers || 0} compte(s) au total
           </span>
         </div>
@@ -178,10 +178,10 @@ export const AdminDashboardPage: React.FC = () => {
             return (
               <div
                 key={role}
-                className="flex items-center justify-between p-4 rounded-2xl bg-surface-lowest/80 border border-outline-variant/40 hover:border-primary/30 transition-all shadow-sm"
+                className="flex items-center justify-between p-4 rounded-[12px] bg-surface-lowest/80 border border-[#E8E8EC] hover:border-primary/30 transition-all shadow-sm"
               >
                 <RoleBadge role={role} />
-                <span className="font-mono text-lg font-extrabold text-on-surface">
+                <span className="font-mono text-lg font-bold text-[#0A0A0A]">
                   {count}
                 </span>
               </div>

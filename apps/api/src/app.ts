@@ -12,6 +12,7 @@ import { dataHubRoutes } from './modules/data-hub/data-hub.routes.js';
 import { attributionRoutes } from './modules/attribution/attribution.routes.js';
 import { forecastRoutes } from './modules/forecast/forecast.routes.js';
 import { copilotRoutes } from './modules/copilot/copilot.routes.js';
+import { campaignsRoutes } from './modules/campaigns/campaigns.routes.js';
 
 export function createApp() {
   const app = express();
@@ -48,6 +49,8 @@ export function createApp() {
   app.use('/api/v1/attribution', attributionRoutes);
   app.use('/api/v1/forecast', forecastRoutes);
   app.use('/api/v1/copilot', copilotRoutes);
+  app.use('/api/v1/campaigns', campaignsRoutes);
+
 
   // Global Error Handler
   app.use(errorHandler);

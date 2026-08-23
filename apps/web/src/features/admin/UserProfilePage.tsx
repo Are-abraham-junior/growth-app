@@ -104,7 +104,7 @@ export const UserProfilePage: React.FC = () => {
   return (
     <div className="space-y-8 max-w-5xl mx-auto animate-in fade-in duration-300">
       {/* Profile Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-surface-container via-surface-container-low to-primary-fixed/40 border border-outline-variant p-8 shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-surface-container via-surface-container-low to-primary-fixed/40 border border-[#E8E8EC] p-8 shadow-sm">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
           <Avatar
             name={`${user?.firstName} ${user?.lastName}`}
@@ -115,25 +115,25 @@ export const UserProfilePage: React.FC = () => {
 
           <div className="text-center sm:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-2">
-              <h1 className="text-2xl font-extrabold text-on-surface">
+              <h1 className="text-2xl font-bold text-[#0A0A0A]">
                 {user?.firstName} {user?.lastName}
               </h1>
               {user && <RoleBadge role={user.role} />}
               {user && <StatusBadge status={user.status} />}
             </div>
 
-            <p className="text-xs text-on-surface-variant font-mono">{user?.email}</p>
+            <p className="text-xs text-[#6B6B6B] font-mono">{user?.email}</p>
 
             {/* Custom Role Insight Card */}
-            <div className="mt-4 p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60 inline-flex items-center gap-3 text-xs">
+            <div className="mt-4 p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC] inline-flex items-center gap-3 text-xs">
               {user?.role === UserRole.SUPER_ADMIN && (
                 <>
                   <div className="w-7 h-7 rounded-lg bg-[#9F4122] text-white flex items-center justify-center font-bold">
                     <Shield className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-on-surface">Super Administrateur de la Plateforme :</span>{' '}
-                    <span className="text-on-surface-variant">Accès racine, gestion multi-tenant et gouvernance globale.</span>
+                    <span className="font-bold text-[#0A0A0A]">Super Administrateur de la Plateforme :</span>{' '}
+                    <span className="text-[#6B6B6B]">Accès racine, gestion multi-tenant et gouvernance globale.</span>
                   </div>
                 </>
               )}
@@ -144,8 +144,8 @@ export const UserProfilePage: React.FC = () => {
                     <Award className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-on-surface">Administrateur Organisation :</span>{' '}
-                    <span className="text-on-surface-variant">Gestion de l'équipe, des connecteurs et des accès.</span>
+                    <span className="font-bold text-[#0A0A0A]">Administrateur Organisation :</span>{' '}
+                    <span className="text-[#6B6B6B]">Gestion de l'équipe, des connecteurs et des accès.</span>
                   </div>
                 </>
               )}
@@ -156,8 +156,8 @@ export const UserProfilePage: React.FC = () => {
                     <TrendingUp className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="font-bold text-on-surface">Architecte de Croissance (CMO) :</span>{' '}
-                    <span className="text-on-surface-variant">Pilotage du revenu, moteur d'attribution et validation des actions IA.</span>
+                    <span className="font-bold text-[#0A0A0A]">Architecte de Croissance (CMO) :</span>{' '}
+                    <span className="text-[#6B6B6B]">Pilotage du revenu, moteur d'attribution et validation des actions IA.</span>
                   </div>
                 </>
               )}
@@ -170,8 +170,8 @@ export const UserProfilePage: React.FC = () => {
                       <Sparkles className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="font-bold text-on-surface">Rôle Métier :</span>{' '}
-                      <span className="text-on-surface-variant">{user?.role} • Accès aux données analytiques autorisées.</span>
+                      <span className="font-bold text-[#0A0A0A]">Rôle Métier :</span>{' '}
+                      <span className="text-[#6B6B6B]">{user?.role} • Accès aux données analytiques autorisées.</span>
                     </div>
                   </>
                 )}
@@ -183,17 +183,17 @@ export const UserProfilePage: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Personal Details Form */}
         <Card variant="glass" padding="lg">
-          <div className="flex items-center gap-2 font-bold text-base text-on-surface border-b border-surface-container-highest pb-3 mb-5">
+          <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A] border-b border-surface-container-highest pb-3 mb-5">
             <User className="w-4 h-4 text-primary" />
             <span>Informations Personnelles</span>
           </div>
 
           {profileMessage && (
             <div
-              className={`mb-4 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+              className={`mb-4 p-3 rounded-[8px] text-xs font-semibold flex items-center gap-2 ${
                 profileMessage.type === 'success'
-                  ? 'bg-semantic-success-container text-semantic-on-success-container'
-                  : 'bg-semantic-error-container text-semantic-on-error-container'
+                  ? 'bg-[#10B981]/10 text-semantic-on-success-container'
+                  : 'bg-[#EF4444]/10 text-[#EF4444]'
               }`}
             >
               {profileMessage.type === 'success' ? <Check className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -241,17 +241,17 @@ export const UserProfilePage: React.FC = () => {
 
         {/* Security / Password Form */}
         <Card variant="glass" padding="lg">
-          <div className="flex items-center gap-2 font-bold text-base text-on-surface border-b border-surface-container-highest pb-3 mb-5">
+          <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A] border-b border-surface-container-highest pb-3 mb-5">
             <Lock className="w-4 h-4 text-primary" />
             <span>Sécurité & Mot de Passe</span>
           </div>
 
           {passwordMessage && (
             <div
-              className={`mb-4 p-3 rounded-xl text-xs font-semibold flex items-center gap-2 ${
+              className={`mb-4 p-3 rounded-[8px] text-xs font-semibold flex items-center gap-2 ${
                 passwordMessage.type === 'success'
-                  ? 'bg-semantic-success-container text-semantic-on-success-container'
-                  : 'bg-semantic-error-container text-semantic-on-error-container'
+                  ? 'bg-[#10B981]/10 text-semantic-on-success-container'
+                  : 'bg-[#EF4444]/10 text-[#EF4444]'
               }`}
             >
               {passwordMessage.type === 'success' ? <Check className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
@@ -301,35 +301,35 @@ export const UserProfilePage: React.FC = () => {
 
       {/* Organization Details Summary Card */}
       <Card variant="glass" padding="lg">
-        <div className="flex items-center gap-2 font-bold text-base text-on-surface border-b border-surface-container-highest pb-3 mb-4">
+        <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A] border-b border-surface-container-highest pb-3 mb-4">
           <Building className="w-4 h-4 text-primary" />
           <span>Informations Organisationnelles (Tenant)</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40">
-            <div className="text-on-surface-variant text-[10px] uppercase font-mono font-bold">
+          <div className="p-3.5 rounded-[8px] bg-white-low border border-[#E8E8EC]">
+            <div className="text-[#6B6B6B] text-[10px] uppercase font-mono font-bold">
               Organisation
             </div>
-            <div className="text-sm font-extrabold text-on-surface mt-1">
+            <div className="text-sm font-bold text-[#0A0A0A] mt-1">
               {user?.tenant?.name}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40">
-            <div className="text-on-surface-variant text-[10px] uppercase font-mono font-bold">
+          <div className="p-3.5 rounded-[8px] bg-white-low border border-[#E8E8EC]">
+            <div className="text-[#6B6B6B] text-[10px] uppercase font-mono font-bold">
               Formule SaaS
             </div>
-            <div className="text-sm font-extrabold text-primary mt-1">
+            <div className="text-sm font-bold text-primary mt-1">
               {user?.tenant?.plan || 'ENTERPRISE'}
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40">
-            <div className="text-on-surface-variant text-[10px] uppercase font-mono font-bold">
+          <div className="p-3.5 rounded-[8px] bg-white-low border border-[#E8E8EC]">
+            <div className="text-[#6B6B6B] text-[10px] uppercase font-mono font-bold">
               Devise de référence
             </div>
-            <div className="text-sm font-extrabold text-secondary mt-1">
+            <div className="text-sm font-bold text-secondary mt-1">
               {user?.tenant?.currency || 'XOF'} (FCFA)
             </div>
           </div>

@@ -85,17 +85,17 @@ export const DataHubPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-16">
       {/* 1. Header & Data Quality Bar */}
-      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-secondary-container/30 border border-outline-variant p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
+      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-secondary-container/30 border border-[#E8E8EC] p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-secondary text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20970B]/10 text-secondary text-xs font-bold uppercase tracking-wider mb-2 font-mono">
               <Database className="w-3.5 h-3.5" />
               Socle de Données Unifié & Fiches Clients 360°
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] tracking-tight">
               Data Hub & Customer 360
             </h1>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
+            <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 max-w-2xl font-medium">
               Point de convergence de l'ensemble des interactions omnicanales, transactions ERP, campagnes publicitaires et scores prédictifs.
             </p>
           </div>
@@ -114,51 +114,51 @@ export const DataHubPage: React.FC = () => {
 
         {/* Data Quality Bar (Health Metrics) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-surface-container-highest/60">
-          <div className="p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60">
-            <div className="text-[10px] font-bold font-mono uppercase text-on-surface-variant flex items-center justify-between">
+          <div className="p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC]">
+            <div className="text-[10px] font-bold font-mono uppercase text-[#6B6B6B] flex items-center justify-between">
               <span>Santé des Données</span>
               <span className="w-2 h-2 rounded-full bg-semantic-success animate-pulse" />
             </div>
             <div className="text-xl font-black text-secondary font-mono mt-1">
               {metrics?.dataHealthScore || 94}%
             </div>
-            <div className="text-[10px] text-on-surface-variant mt-0.5 font-mono">
+            <div className="text-[10px] text-[#6B6B6B] mt-0.5 font-mono">
               Fiabilité globale
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60">
-            <div className="text-[10px] font-bold font-mono uppercase text-on-surface-variant">
+          <div className="p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC]">
+            <div className="text-[10px] font-bold font-mono uppercase text-[#6B6B6B]">
               Taux de Complétude
             </div>
             <div className="text-xl font-black text-primary font-mono mt-1">
               {metrics?.completenessRate || 88}%
             </div>
-            <div className="text-[10px] text-on-surface-variant mt-0.5 font-mono">
+            <div className="text-[10px] text-[#6B6B6B] mt-0.5 font-mono">
               Champs qualifiés
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60">
-            <div className="text-[10px] font-bold font-mono uppercase text-on-surface-variant">
+          <div className="p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC]">
+            <div className="text-[10px] font-bold font-mono uppercase text-[#6B6B6B]">
               Déduplication IA
             </div>
-            <div className="text-xl font-black text-on-surface font-mono mt-1">
+            <div className="text-xl font-black text-[#0A0A0A] font-mono mt-1">
               {metrics?.deduplicationRate || 99.2}%
             </div>
-            <div className="text-[10px] text-on-surface-variant mt-0.5 font-mono">
+            <div className="text-[10px] text-[#6B6B6B] mt-0.5 font-mono">
               Profils réconciliés
             </div>
           </div>
 
-          <div className="p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60">
-            <div className="text-[10px] font-bold font-mono uppercase text-on-surface-variant">
+          <div className="p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC]">
+            <div className="text-[10px] font-bold font-mono uppercase text-[#6B6B6B]">
               Fiches Unifiées
             </div>
-            <div className="text-xl font-black text-on-surface font-mono mt-1">
+            <div className="text-xl font-black text-[#0A0A0A] font-mono mt-1">
               {metrics?.totalUnifiedProfiles || 1240}
             </div>
-            <div className="text-[10px] text-on-surface-variant mt-0.5 font-mono">
+            <div className="text-[10px] text-[#6B6B6B] mt-0.5 font-mono">
               Comptes & Contacts
             </div>
           </div>
@@ -169,10 +169,10 @@ export const DataHubPage: React.FC = () => {
       <div className="flex items-center gap-2 border-b border-surface-container-highest pb-2">
         <button
           onClick={() => setActiveTab('ACCOUNTS')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-[8px] text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'ACCOUNTS'
               ? 'bg-primary text-white shadow-sm'
-              : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              : 'text-[#6B6B6B] hover:bg-white hover:text-[#0A0A0A]'
           }`}
         >
           <Building className="w-3.5 h-3.5" />
@@ -181,10 +181,10 @@ export const DataHubPage: React.FC = () => {
 
         <button
           onClick={() => setActiveTab('CONNECTORS')}
-          className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+          className={`px-4 py-2 rounded-[8px] text-xs font-bold transition-all flex items-center gap-2 ${
             activeTab === 'CONNECTORS'
               ? 'bg-primary text-white shadow-sm'
-              : 'text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
+              : 'text-[#6B6B6B] hover:bg-white hover:text-[#0A0A0A]'
           }`}
         >
           <Layers className="w-3.5 h-3.5" />
@@ -212,7 +212,7 @@ export const DataHubPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-              <div className="flex items-center gap-1.5 text-xs text-on-surface-variant font-bold font-mono uppercase">
+              <div className="flex items-center gap-1.5 text-xs text-[#6B6B6B] font-bold font-mono uppercase">
                 <Filter className="w-3.5 h-3.5 text-primary" />
                 Filtres :
               </div>
@@ -223,7 +223,7 @@ export const DataHubPage: React.FC = () => {
                   setSegment(e.target.value);
                   setPage(1);
                 }}
-                className="bg-surface-lowest border border-outline-variant/80 text-on-surface text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-primary"
+                className="bg-surface-lowest border border-[#E8E8EC]/80 text-[#0A0A0A] text-xs rounded-[8px] px-3 py-2 font-medium focus:outline-none focus:border-primary"
               >
                 <option value="ALL">Tous les segments</option>
                 <option value="GRANDS_COMPTES">Grands Comptes</option>
@@ -237,7 +237,7 @@ export const DataHubPage: React.FC = () => {
                   setChurnRisk(e.target.value);
                   setPage(1);
                 }}
-                className="bg-surface-lowest border border-outline-variant/80 text-on-surface text-xs rounded-xl px-3 py-2 font-medium focus:outline-none focus:border-primary"
+                className="bg-surface-lowest border border-[#E8E8EC]/80 text-[#0A0A0A] text-xs rounded-[8px] px-3 py-2 font-medium focus:outline-none focus:border-primary"
               >
                 <option value="ALL">Tous les risques de Churn</option>
                 <option value="LOW">Risque Faible</option>
@@ -252,7 +252,7 @@ export const DataHubPage: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-surface-container-highest bg-surface-container/60 text-[11px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">
+                  <tr className="border-b border-surface-container-highest bg-white text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B]">
                     <th className="py-3.5 px-4">Compte / Entreprise</th>
                     <th className="py-3.5 px-4">Contact Décisionnaire</th>
                     <th className="py-3.5 px-4">Potentiel Revenu</th>
@@ -265,13 +265,13 @@ export const DataHubPage: React.FC = () => {
                 <tbody className="divide-y divide-surface-container-highest/60 text-xs">
                   {isLoading ? (
                     <tr>
-                      <td colSpan={7} className="text-center py-12 text-on-surface-variant font-mono text-xs">
+                      <td colSpan={7} className="text-center py-12 text-[#6B6B6B] font-mono text-xs">
                         Chargement des fiches clients 360°...
                       </td>
                     </tr>
                   ) : accounts.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="text-center py-12 text-on-surface-variant font-mono text-xs">
+                      <td colSpan={7} className="text-center py-12 text-[#6B6B6B] font-mono text-xs">
                         Aucun profil client ne correspond aux filtres sélectionnés.
                       </td>
                     </tr>
@@ -280,19 +280,19 @@ export const DataHubPage: React.FC = () => {
                       <tr
                         key={acc.id}
                         onClick={() => setSelectedDrawerAccount(acc)}
-                        className="hover:bg-surface-container/50 transition-colors cursor-pointer group"
+                        className="hover:bg-white/50 transition-colors cursor-pointer group"
                       >
                         {/* Company */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl bg-primary-fixed text-primary font-extrabold flex items-center justify-center text-xs shrink-0 font-mono">
+                            <div className="w-9 h-9 rounded-[8px] bg-primary/8 text-primary font-bold flex items-center justify-center text-xs shrink-0 font-mono">
                               {acc.name.charAt(0)}
                             </div>
                             <div>
-                              <div className="font-bold text-on-surface text-sm group-hover:text-primary transition-colors">
+                              <div className="font-bold text-[#0A0A0A] text-sm group-hover:text-primary transition-colors">
                                 {acc.name}
                               </div>
-                              <div className="text-[11px] text-on-surface-variant font-medium">
+                              <div className="text-[11px] text-[#6B6B6B] font-medium">
                                 {acc.sector} • {acc.country}
                               </div>
                             </div>
@@ -301,10 +301,10 @@ export const DataHubPage: React.FC = () => {
 
                         {/* Primary Contact */}
                         <td className="py-3.5 px-4">
-                          <div className="font-semibold text-on-surface">
+                          <div className="font-semibold text-[#0A0A0A]">
                             {acc.primaryContact.name}
                           </div>
-                          <div className="text-[11px] text-on-surface-variant font-mono">
+                          <div className="text-[11px] text-[#6B6B6B] font-mono">
                             {acc.primaryContact.email}
                           </div>
                         </td>
@@ -312,10 +312,10 @@ export const DataHubPage: React.FC = () => {
                         {/* Revenue Potential Score */}
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2">
-                            <div className="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center font-mono font-bold text-primary text-xs">
+                            <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center font-mono font-bold text-primary text-xs">
                               {acc.revenuePotentialScore}
                             </div>
-                            <div className="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                            <div className="w-16 h-1.5 bg-[#F0F0F2] rounded-full overflow-hidden">
                               <div
                                 className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
                                 style={{ width: `${acc.revenuePotentialScore}%` }}
@@ -345,13 +345,13 @@ export const DataHubPage: React.FC = () => {
 
                         {/* Next Best Action */}
                         <td className="py-3.5 px-4 max-w-xs truncate">
-                          <span className="text-[11px] text-on-surface font-medium truncate block">
+                          <span className="text-[11px] text-[#0A0A0A] font-medium truncate block">
                             {acc.nextBestAction}
                           </span>
                         </td>
 
                         {/* LTV */}
-                        <td className="py-3.5 px-4 text-right font-mono font-bold text-on-surface">
+                        <td className="py-3.5 px-4 text-right font-mono font-bold text-[#0A0A0A]">
                           {(acc.ltvAmount / 1000000).toFixed(1)} M FCFA
                         </td>
 
@@ -363,7 +363,7 @@ export const DataHubPage: React.FC = () => {
                                 e.stopPropagation();
                                 setSelectedDrawerAccount(acc);
                               }}
-                              className="p-1.5 rounded-lg hover:bg-primary-fixed text-primary transition-colors text-xs font-bold font-mono"
+                              className="p-1.5 rounded-lg hover:bg-primary/8 text-primary transition-colors text-xs font-bold font-mono"
                               title="Aperçu rapide"
                             >
                               360°
@@ -372,7 +372,7 @@ export const DataHubPage: React.FC = () => {
                             <Link
                               to={`/data-hub/customers/${acc.id}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="p-1.5 rounded-lg hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface transition-colors"
+                              className="p-1.5 rounded-lg hover:bg-[#F0F0F2] text-[#6B6B6B] hover:text-[#0A0A0A] transition-colors"
                               title="Ouvrir la fiche complète"
                             >
                               <ArrowUpRight className="w-4 h-4" />

@@ -13,6 +13,7 @@ import { Customer360DetailPage } from '../features/data-hub/Customer360DetailPag
 import { AttributionEnginePage } from '../features/attribution/AttributionEnginePage.js';
 import { RevenueForecastPage } from '../features/forecast/RevenueForecastPage.js';
 import { CopilotActionCenterPage } from '../features/copilot/CopilotActionCenterPage.js';
+import { GrowthCampaignManagerPage } from '../features/campaigns/GrowthCampaignManagerPage.js';
 import { UserRole } from '@yadec/shared';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -83,6 +84,11 @@ export const router = createBrowserRouter([
         path: 'actions',
         element: <CopilotActionCenterPage />,
       },
+      {
+        path: 'campaigns',
+        element: <GrowthCampaignManagerPage />,
+      },
+
       {
         path: 'admin',
         element: (

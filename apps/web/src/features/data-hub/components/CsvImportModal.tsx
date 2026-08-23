@@ -253,12 +253,12 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
           <div className="flex items-center gap-2">
             <span
               className={`w-7 h-7 rounded-full text-xs font-bold font-mono flex items-center justify-center ${
-                step >= 1 ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant'
+                step >= 1 ? 'bg-primary text-white' : 'bg-white text-[#6B6B6B]'
               }`}
             >
               1
             </span>
-            <span className="text-xs font-bold text-on-surface">Sélection Fichier</span>
+            <span className="text-xs font-bold text-[#0A0A0A]">Sélection Fichier</span>
           </div>
 
           <div className="w-8 h-0.5 bg-outline-variant" />
@@ -266,12 +266,12 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
           <div className="flex items-center gap-2">
             <span
               className={`w-7 h-7 rounded-full text-xs font-bold font-mono flex items-center justify-center ${
-                step >= 2 ? 'bg-primary text-white' : 'bg-surface-container text-on-surface-variant'
+                step >= 2 ? 'bg-primary text-white' : 'bg-white text-[#6B6B6B]'
               }`}
             >
               2
             </span>
-            <span className="text-xs font-bold text-on-surface">Mapping & Déduplication</span>
+            <span className="text-xs font-bold text-[#0A0A0A]">Mapping & Déduplication</span>
           </div>
 
           <div className="w-8 h-0.5 bg-outline-variant" />
@@ -279,17 +279,17 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
           <div className="flex items-center gap-2">
             <span
               className={`w-7 h-7 rounded-full text-xs font-bold font-mono flex items-center justify-center ${
-                step === 3 ? 'bg-secondary text-white' : 'bg-surface-container text-on-surface-variant'
+                step === 3 ? 'bg-secondary text-white' : 'bg-white text-[#6B6B6B]'
               }`}
             >
               3
             </span>
-            <span className="text-xs font-bold text-on-surface">Validation</span>
+            <span className="text-xs font-bold text-[#0A0A0A]">Validation</span>
           </div>
         </div>
 
         {parseError && (
-          <div className="p-3.5 rounded-2xl bg-semantic-error-container text-semantic-on-error-container text-xs font-semibold flex items-center gap-2 border border-semantic-error/30 animate-in fade-in">
+          <div className="p-3.5 rounded-[12px] bg-[#EF4444]/10 text-[#EF4444] text-xs font-semibold flex items-center gap-2 border border-semantic-error/30 animate-in fade-in">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{parseError}</span>
           </div>
@@ -300,31 +300,31 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
           <div className="space-y-4">
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-outline-variant hover:border-primary/80 rounded-3xl p-8 text-center bg-surface-lowest hover:bg-primary-fixed/10 transition-all cursor-pointer space-y-3 group"
+              className="border-2 border-dashed border-[#E8E8EC] hover:border-primary/80 rounded-3xl p-8 text-center bg-surface-lowest hover:bg-primary/8/10 transition-all cursor-pointer space-y-3 group"
             >
-              <div className="w-12 h-12 rounded-2xl bg-primary-fixed text-primary flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-[12px] bg-primary/8 text-primary flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
                 <UploadCloud className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-on-surface">
+                <h4 className="font-bold text-sm text-[#0A0A0A]">
                   Cliquez pour parcourir ou glissez votre fichier CSV ici
                 </h4>
-                <p className="text-xs text-on-surface-variant mt-1">
+                <p className="text-xs text-[#6B6B6B] mt-1">
                   Format accepté : <strong>.CSV</strong> (séparateur virgule ou point-virgule)
                 </p>
               </div>
-              <div className="inline-block px-3 py-1 bg-surface-container rounded-full text-[11px] font-mono text-on-surface-variant">
+              <div className="inline-block px-3 py-1 bg-white rounded-full text-[11px] font-mono text-[#6B6B6B]">
                 Colonnes reconnues : Entreprise, Contact, Email, Téléphone, Secteur, CA
               </div>
             </div>
 
             {/* Quick Demo Sample Button */}
-            <div className="p-4 rounded-2xl bg-surface-container border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 rounded-[12px] bg-white border border-[#E8E8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <FileSpreadsheet className="w-5 h-5 text-secondary shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-on-surface">Vous n'avez pas de fichier sous la main ?</div>
-                  <div className="text-[11px] text-on-surface-variant font-mono">
+                  <div className="text-xs font-bold text-[#0A0A0A]">Vous n'avez pas de fichier sous la main ?</div>
+                  <div className="text-[11px] text-[#6B6B6B] font-mono">
                     Chargez un jeu de 4 entreprises de test pré-formaté
                   </div>
                 </div>
@@ -339,7 +339,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
         {/* STEP 2: Mapping & Preview */}
         {step === 2 && (
           <div className="space-y-4">
-            <div className="p-3 rounded-xl bg-secondary-container/40 border border-secondary/30 text-xs text-secondary-on-container font-semibold flex items-center justify-between">
+            <div className="p-3 rounded-[8px] bg-[#20970B]/10/40 border border-secondary/30 text-xs text-[#20970B] font-semibold flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-secondary shrink-0" />
                 <span>{parsedRows.length} lignes valides détectées depuis « {fileName} ».</span>
@@ -350,15 +350,15 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
                   setStep(1);
                   setParsedRows([]);
                 }}
-                className="text-xs text-on-surface-variant hover:text-semantic-error flex items-center gap-1 font-mono"
+                className="text-xs text-[#6B6B6B] hover:text-semantic-error flex items-center gap-1 font-mono"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 Changer
               </button>
             </div>
 
-            <div className="border border-outline-variant/60 rounded-2xl overflow-hidden bg-surface-lowest text-xs">
-              <div className="bg-surface-container px-4 py-2.5 font-mono font-bold text-on-surface-variant border-b border-outline-variant/60 grid grid-cols-3">
+            <div className="border border-[#E8E8EC] rounded-[12px] overflow-hidden bg-surface-lowest text-xs">
+              <div className="bg-white px-4 py-2.5 font-mono font-bold text-[#6B6B6B] border-b border-[#E8E8EC] grid grid-cols-3">
                 <span>Entreprise</span>
                 <span>Contact & Email</span>
                 <span>Pays & Secteur</span>
@@ -366,12 +366,12 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
               <div className="divide-y divide-surface-container-highest max-h-56 overflow-y-auto">
                 {parsedRows.map((row, i) => (
                   <div key={i} className="px-4 py-3 grid grid-cols-3 items-center">
-                    <span className="font-bold text-on-surface">{row.companyName}</span>
+                    <span className="font-bold text-[#0A0A0A]">{row.companyName}</span>
                     <div>
-                      <div className="text-on-surface">{row.contactName || 'Contact Principal'}</div>
-                      <div className="text-[11px] text-on-surface-variant font-mono">{row.email || 'Email auto-généré'}</div>
+                      <div className="text-[#0A0A0A]">{row.contactName || 'Contact Principal'}</div>
+                      <div className="text-[11px] text-[#6B6B6B] font-mono">{row.email || 'Email auto-généré'}</div>
                     </div>
-                    <span className="text-on-surface-variant font-mono text-[11px]">
+                    <span className="text-[#6B6B6B] font-mono text-[11px]">
                       {row.country} • {row.sector}
                     </span>
                   </div>
@@ -379,7 +379,7 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs text-on-surface-variant font-mono">
+            <div className="flex items-center justify-between text-xs text-[#6B6B6B] font-mono">
               <span className="flex items-center gap-1 text-secondary font-bold">
                 <CheckCircle className="w-3.5 h-3.5" /> Déduplication automatique activée
               </span>
@@ -391,29 +391,29 @@ export const CsvImportModal: React.FC<CsvImportModalProps> = ({
         {/* STEP 3: Ingestion Finished */}
         {step === 3 && result && (
           <div className="text-center py-6 space-y-4">
-            <div className="w-14 h-14 rounded-full bg-secondary-container text-secondary flex items-center justify-center mx-auto shadow-glow-olive">
+            <div className="w-14 h-14 rounded-full bg-[#20970B]/10 text-secondary flex items-center justify-center mx-auto shadow-glow-success">
               <CheckCircle className="w-8 h-8" />
             </div>
 
             <div>
-              <h3 className="text-lg font-extrabold text-on-surface">
+              <h3 className="text-lg font-bold text-[#0A0A0A]">
                 Ingestion Réussie dans le Data Hub !
               </h3>
-              <p className="text-xs text-on-surface-variant mt-1 max-w-sm mx-auto">
+              <p className="text-xs text-[#6B6B6B] mt-1 max-w-sm mx-auto">
                 {result.message}
               </p>
             </div>
 
             <div className="grid grid-cols-2 gap-3 max-w-xs mx-auto text-xs font-mono">
-              <div className="p-3 rounded-xl bg-surface-lowest border border-outline-variant/60">
-                <div className="text-[10px] text-on-surface-variant">Profils Ingestés</div>
+              <div className="p-3 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]">
+                <div className="text-[10px] text-[#6B6B6B]">Profils Ingestés</div>
                 <div className="text-base font-bold text-secondary mt-0.5">
                   +{result.importedCount}
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-surface-lowest border border-outline-variant/60">
-                <div className="text-[10px] text-on-surface-variant">Doublons Nettoyés</div>
-                <div className="text-base font-bold text-on-surface mt-0.5">
+              <div className="p-3 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]">
+                <div className="text-[10px] text-[#6B6B6B]">Doublons Nettoyés</div>
+                <div className="text-base font-bold text-[#0A0A0A] mt-0.5">
                   {result.duplicatesCount}
                 </div>
               </div>

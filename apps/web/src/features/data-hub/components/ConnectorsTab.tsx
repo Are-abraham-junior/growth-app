@@ -80,13 +80,13 @@ export const ConnectorsTab: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Overview Banner */}
-      <div className="p-5 rounded-3xl bg-surface-container border border-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 rounded-3xl bg-white border border-[#E8E8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 font-bold text-base text-on-surface">
+          <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A]">
             <Database className="w-4 h-4 text-primary" />
             <span>Hub des Connecteurs Natifs & Intégrations API</span>
           </div>
-          <p className="text-xs text-on-surface-variant mt-1">
+          <p className="text-xs text-[#6B6B6B] mt-1">
             Synchronisation continue des flux CRM, publicitaires, comptables et conversations clients.
           </p>
         </div>
@@ -105,7 +105,7 @@ export const ConnectorsTab: React.FC = () => {
       </div>
 
       {syncMessage && (
-        <div className="p-3.5 rounded-2xl bg-secondary-container text-secondary-on-container text-xs font-semibold flex items-center gap-2 border border-secondary/30 animate-in fade-in">
+        <div className="p-3.5 rounded-[12px] bg-[#20970B]/10 text-[#20970B] text-xs font-semibold flex items-center gap-2 border border-secondary/30 animate-in fade-in">
           <CheckCircle className="w-4 h-4" />
           <span>{syncMessage}</span>
         </div>
@@ -122,12 +122,12 @@ export const ConnectorsTab: React.FC = () => {
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-2xl bg-surface-container-high/80 flex items-center justify-center border border-outline-variant/60 shadow-sm shrink-0">
+                <div className="w-12 h-12 rounded-[12px] bg-white-high/80 flex items-center justify-center border border-[#E8E8EC] shadow-sm shrink-0">
                   {renderLogo(c.id)}
                 </div>
                 <div>
-                  <h4 className="font-bold text-base text-on-surface">{c.name}</h4>
-                  <span className="text-[11px] text-on-surface-variant font-mono">
+                  <h4 className="font-bold text-base text-[#0A0A0A]">{c.name}</h4>
+                  <span className="text-[11px] text-[#6B6B6B] font-mono">
                     {c.category}
                   </span>
                 </div>
@@ -138,14 +138,14 @@ export const ConnectorsTab: React.FC = () => {
               </Badge>
             </div>
 
-            <p className="text-xs text-on-surface-variant leading-relaxed">
+            <p className="text-xs text-[#6B6B6B] leading-relaxed">
               {c.description}
             </p>
 
             <div className="pt-3 border-t border-surface-container-highest/60 flex items-center justify-between text-xs">
-              <div className="text-[11px] font-mono text-on-surface-variant">
+              <div className="text-[11px] font-mono text-[#6B6B6B]">
                 <span>Dernière synchro : <strong>{c.lastSync}</strong></span>
-                <div className="text-[10px] text-on-surface-variant/80 mt-0.5">
+                <div className="text-[10px] text-[#9C9C9C] mt-0.5">
                   {c.recordCount}
                 </div>
               </div>

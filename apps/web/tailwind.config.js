@@ -4,78 +4,117 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Genesis Design System — Colors
         surface: {
-          DEFAULT: '#FFF9EE',
-          dim: '#DFD9CF',
-          bright: '#FFFDF9',
-          lowest: '#FFFFFF',
-          low: '#F9F3E8',
-          container: '#F3EDE2',
-          high: '#EDE8DD',
-          highest: '#E8E2D7',
-          variant: '#E8E2D7',
+          DEFAULT: '#fcfaf7',   // Page background
+          dim: '#F0F0F2',
+          bright: '#FFFFFF',
+          lowest: '#FFFFFF',    // Cards, panels, modals
+          low: '#F5F5F7',
+          container: '#FFFFFF', // Card surfaces
+          high: '#E8E8EC',
+          highest: '#DDDDE1',
+          variant: '#F0F0F2',
+          'container-highest': '#F0F0F2',
         },
         'on-surface': {
-          DEFAULT: '#1D1C15',
-          variant: '#56423C',
+          DEFAULT: '#0A0A0A',   // Text Primary — near-black
+          variant: '#6B6B6B',   // Text Secondary
         },
-        'inverse-surface': '#333029',
-        'inverse-on-surface': '#F6F0E5',
+        'inverse-surface': '#0A0A0A',
+        'inverse-on-surface': '#fcfaf7',
         outline: {
-          DEFAULT: '#89726B',
-          variant: '#DDC0B8',
+          DEFAULT: '#E8E8EC',   // Border — subtle and recessive
+          variant: '#E8E8EC',
         },
+        neutral: '#9C9C9C',     // Muted text, placeholders, disabled
         primary: {
-          DEFAULT: '#9F4122',
-          container: '#FF8A65',
-          'on-container': '#752305',
-          fixed: '#FFDBD0',
-          'fixed-dim': '#FFB59E',
+          DEFAULT: '#6366F1',   // Indigo — CTAs, active states, links
+          hover: '#4F46E5',     // Darker indigo for hover
+          container: '#EEF2FF', // Indigo-50 — active bg
+          'on-container': '#3730A3',
+          fixed: '#E0E7FF',
+          'fixed-dim': '#C7D2FE',
         },
         secondary: {
-          DEFAULT: '#556500',
-          container: '#D6ED7A',
-          'on-container': '#5A6C00',
-          fixed: '#D6ED7A',
-          'fixed-dim': '#BBD062',
+          DEFAULT: '#20970B',   // Green — brand highlight
+          container: '#DCFCE7',
+          'on-container': '#14532D',
+          fixed: '#BBF7D0',
+          'fixed-dim': '#86EFAC',
         },
         tertiary: {
-          DEFAULT: '#326578',
-          container: '#80B1C7',
-          'on-container': '#074457',
-          fixed: '#BBE9FF',
-          'fixed-dim': '#9CCEE4',
+          DEFAULT: '#F59E0B',   // Amber — tokens
+          container: '#FEF3C7',
+          'on-container': '#78350F',
+          fixed: '#FDE68A',
+          'fixed-dim': '#FCD34D',
         },
         semantic: {
-          error: '#BA1A1A',
-          'error-container': '#FFDAD6',
-          'on-error-container': '#93000A',
-          warning: '#D97706',
+          error: '#EF4444',
+          'error-container': '#FEE2E2',
+          'on-error-container': '#7F1D1D',
+          warning: '#F59E0B',
           'warning-container': '#FEF3C7',
-          'on-warning-container': '#92400E',
-          success: '#2E7D32',
-          'success-container': '#DCFCE7',
-          'on-success-container': '#14532D',
+          'on-warning-container': '#78350F',
+          success: '#10B981',
+          'success-container': '#D1FAE5',
+          'on-success-container': '#064E3B',
         },
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"General Sans"', '"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
       },
+      fontSize: {
+        'display': ['72px', { lineHeight: '1.05', letterSpacing: '-0.04em', fontWeight: '700' }],
+        'headline': ['60px', { lineHeight: '1.1', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'section': ['32px', { lineHeight: '1.2', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'subhead': ['24px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body': ['15px', { lineHeight: '1.6', fontWeight: '400' }],
+        'small': ['13px', { lineHeight: '1.5', fontWeight: '400' }],
+        'caption': ['12px', { lineHeight: '1.5', fontWeight: '500' }],
+        'overline': ['11px', { lineHeight: '1.4', letterSpacing: '0.08em', fontWeight: '600' }],
+      },
       borderRadius: {
+        'chip': '4px',     // Tags, chips, badges, inline code
+        'btn': '6px',      // Buttons, inputs, selects
+        'panel': '8px',    // Metadata cards, dropdowns, panels
+        'card': '12px',    // Kit preview cards, search bar, featured sections
+        'pill': '9999px',  // Avatars, status dots, pill badges
+        // Tailwind defaults kept for backward compat
         xs: '4px',
-        sm: '8px',
-        DEFAULT: '12px',
-        md: '16px',
-        lg: '24px',
-        xl: '32px',
+        sm: '6px',
+        DEFAULT: '8px',
+        md: '12px',
+        lg: '12px',
+        xl: '16px',
+        '2xl': '20px',
       },
       boxShadow: {
-        'glass-card': '0 10px 30px rgba(159, 65, 34, 0.04)',
-        'glow-terracotta': '0 12px 32px rgba(159, 65, 34, 0.12)',
-        'glow-teal': '0 12px 32px rgba(50, 101, 120, 0.14)',
-        'glow-olive': '0 12px 32px rgba(85, 101, 0, 0.12)',
-        'floating-dock': '0 20px 48px rgba(29, 28, 21, 0.08)',
+        'none': 'none',
+        'card-hover': '0 8px 30px rgba(0, 0, 0, 0.08)',        // Card hover lift
+        'btn-glow': '0 4px 12px rgba(99, 102, 241, 0.35)',     // Primary button hover glow
+        'focus-ring': '0 0 0 3px rgba(99, 102, 241, 0.12)',    // Focus ring
+        'dropdown': '0 10px 40px rgba(0, 0, 0, 0.12)',         // Dropdowns, popovers
+        'soft': '0 1px 3px rgba(0, 0, 0, 0.04)',               // Minimal ambient
+        // Legacy aliases
+        'glass-card': '0 8px 30px rgba(0, 0, 0, 0.08)',
+        'glow-primary': '0 4px 12px rgba(99, 102, 241, 0.35)',
+        'glow-success': '0 4px 12px rgba(16, 185, 129, 0.25)',
+        'glow-tertiary': '0 4px 12px rgba(245, 158, 11, 0.25)',
+        'floating-dock': '0 10px 40px rgba(0, 0, 0, 0.12)',
+      },
+      spacing: {
+        '18': '4.5rem',  // 72px
+        '22': '5.5rem',  // 88px
+      },
+      maxWidth: {
+        'genesis': '1280px',
+      },
+      transitionTimingFunction: {
+        'genesis': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

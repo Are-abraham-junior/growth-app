@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
   Send,
@@ -28,6 +29,7 @@ import {
 } from 'lucide-react';
 import { Card } from '../../components/ui/Card.js';
 import { Button } from '../../components/ui/Button.js';
+
 import { Badge } from '../../components/ui/Badge.js';
 import { Modal } from '../../components/ui/Modal.js';
 import { apiClient } from '../../lib/api-client.js';
@@ -53,7 +55,9 @@ interface ChatMessage {
 }
 
 export const CopilotActionCenterPage: React.FC = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabType>('COPILOT');
+
 
   // Copilot Chat States
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -213,7 +217,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
   );
 
   const columns: { id: ActionStatus; title: string; badge: string; color: string }[] = [
-    { id: 'BACKLOG', title: '📋 À Déclencher (Backlog)', badge: 'Prioritaire', color: 'border-outline-variant' },
+    { id: 'BACKLOG', title: '📋 À Déclencher (Backlog)', badge: 'Prioritaire', color: 'border-[#E8E8EC]' },
     { id: 'IN_PROGRESS', title: '⚡ En Cours d’Exécution', badge: 'Actif', color: 'border-primary/40' },
     { id: 'CODIR_VALIDATED', title: '🏛️ Validé CODIR', badge: 'Approuvé', color: 'border-secondary/40' },
     { id: 'COMPLETED', title: '🎯 Terminé & Mesuré', badge: 'Clôturé', color: 'border-semantic-success/40' },
@@ -222,29 +226,29 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
   return (
     <div className="space-y-6 pb-20">
       {/* 1. Header with Tab Switcher */}
-      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-secondary-container/20 border border-outline-variant p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
+      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-secondary-container/20 border border-[#E8E8EC] p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-secondary-on-container text-xs font-bold uppercase tracking-wider mb-2 font-mono border border-secondary/30">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#20970B]/10 text-[#20970B] text-xs font-bold uppercase tracking-wider mb-2 font-mono border border-secondary/30">
               <Sparkles className="w-3.5 h-3.5 text-secondary" />
               Prescription Stratégique & Orchestration des Plans d’Action
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] tracking-tight">
               AI Growth & Action
             </h1>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
+            <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 max-w-2xl font-medium">
               Transformez les diagnostics prédictifs en décisions concrètes : dialoguez avec l'IA et orchestrez vos plans d'action avec mesure de l'impact en FCFA.
             </p>
           </div>
 
           {/* Unified Tab Switcher */}
-          <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface-lowest border border-outline-variant/60 shadow-sm shrink-0">
+          <div className="flex items-center gap-1.5 p-1.5 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] shadow-sm shrink-0">
             <button
               onClick={() => setActiveTab('COPILOT')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold font-mono transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-bold font-mono transition-all ${
                 activeTab === 'COPILOT'
                   ? 'bg-primary text-white shadow-sm'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                  : 'text-[#6B6B6B] hover:text-[#0A0A0A] hover:bg-white'
               }`}
             >
               <Bot className="w-4 h-4" />
@@ -252,16 +256,16 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
             </button>
             <button
               onClick={() => setActiveTab('ACTION_CENTER')}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold font-mono transition-all ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-[8px] text-xs font-bold font-mono transition-all ${
                 activeTab === 'ACTION_CENTER'
                   ? 'bg-primary text-white shadow-sm'
-                  : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container'
+                  : 'text-[#6B6B6B] hover:text-[#0A0A0A] hover:bg-white'
               }`}
             >
               <Zap className="w-4 h-4" />
               <span>Action Center (Kanban)</span>
               {actionsData?.summary?.totalActions && (
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-secondary-container text-secondary-on-container">
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-[#20970B]/10 text-[#20970B]">
                   {actionsData.summary.totalActions}
                 </span>
               )}
@@ -271,26 +275,26 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
 
         {/* Action Center KPI Summary (Visible on both tabs) */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-surface-container-highest/60 text-xs font-mono">
-          <div className="p-2.5 rounded-xl bg-surface-lowest border border-outline-variant/50">
-            <div className="text-[10px] text-on-surface-variant uppercase">Impact CA Total Estimé</div>
+          <div className="p-2.5 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]/50">
+            <div className="text-[10px] text-[#6B6B6B] uppercase">Impact CA Total Estimé</div>
             <div className="text-base font-black text-secondary mt-0.5">
               {actionsData?.summary?.totalPotentialImpactFormatted || '+123,3 M FCFA'}
             </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-surface-lowest border border-outline-variant/50">
-            <div className="text-[10px] text-on-surface-variant uppercase">Actions en Cours</div>
+          <div className="p-2.5 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]/50">
+            <div className="text-[10px] text-[#6B6B6B] uppercase">Actions en Cours</div>
             <div className="text-base font-black text-primary mt-0.5">
               {actionsData?.summary?.inProgressCount || 2} chantiers actifs
             </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-surface-lowest border border-outline-variant/50">
-            <div className="text-[10px] text-on-surface-variant uppercase">Validées en CODIR</div>
-            <div className="text-base font-black text-on-surface mt-0.5">
+          <div className="p-2.5 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]/50">
+            <div className="text-[10px] text-[#6B6B6B] uppercase">Validées en CODIR</div>
+            <div className="text-base font-black text-[#0A0A0A] mt-0.5">
               {actionsData?.summary?.codirValidatedCount || 1} arbitrages
             </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-surface-lowest border border-outline-variant/50">
-            <div className="text-[10px] text-on-surface-variant uppercase">Boucle de Rétroaction</div>
+          <div className="p-2.5 rounded-[8px] bg-surface-lowest border border-[#E8E8EC]/50">
+            <div className="text-[10px] text-[#6B6B6B] uppercase">Boucle de Rétroaction</div>
             <div className="text-base font-black text-semantic-success mt-0.5">
               100% Mesuré Sage ERP
             </div>
@@ -306,14 +310,14 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
             {/* Chat Box */}
             <Card variant="glass" padding="none" className="bg-white/95 shadow-sm rounded-3xl overflow-hidden flex flex-col h-[560px]">
               {/* Chat Header */}
-              <div className="p-4 border-b border-surface-container-highest bg-surface-container/50 flex items-center justify-between">
+              <div className="p-4 border-b border-surface-container-highest bg-white/50 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-2xl bg-secondary-container text-secondary flex items-center justify-center font-bold">
+                  <div className="w-9 h-9 rounded-[12px] bg-[#20970B]/10 text-secondary flex items-center justify-center font-bold">
                     <Bot className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-sm text-on-surface">AI Growth Copilot</h3>
-                    <p className="text-[11px] text-on-surface-variant font-mono">
+                    <h3 className="font-bold text-sm text-[#0A0A0A]">AI Growth Copilot</h3>
+                    <p className="text-[11px] text-[#6B6B6B] font-mono">
                       Connecté à Sage ERP, HubSpot CRM, Google & Meta Ads
                     </p>
                   </div>
@@ -321,7 +325,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
 
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-semantic-success animate-pulse" />
-                  <span className="text-[11px] font-mono text-on-surface-variant">Prêt</span>
+                  <span className="text-[11px] font-mono text-[#6B6B6B]">Prêt</span>
                 </div>
               </div>
 
@@ -335,16 +339,16 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                     }`}
                   >
                     {msg.role === 'assistant' && (
-                      <div className="w-8 h-8 rounded-xl bg-secondary-container text-secondary flex items-center justify-center shrink-0 mt-1 shadow-sm">
+                      <div className="w-8 h-8 rounded-[8px] bg-[#20970B]/10 text-secondary flex items-center justify-center shrink-0 mt-1 shadow-sm">
                         <Bot className="w-4 h-4" />
                       </div>
                     )}
 
                     <div
-                      className={`max-w-2xl rounded-2xl p-4 text-xs space-y-3 shadow-sm ${
+                      className={`max-w-2xl rounded-[12px] p-4 text-xs space-y-3 shadow-sm ${
                         msg.role === 'user'
                           ? 'bg-primary text-white font-medium'
-                          : 'bg-surface-lowest border border-outline-variant/70 text-on-surface'
+                          : 'bg-surface-lowest border border-[#E8E8EC]/70 text-[#0A0A0A]'
                       }`}
                     >
                       <div className="whitespace-pre-wrap leading-relaxed">
@@ -354,16 +358,16 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                       {/* Suggested Action Cards Embedded in Assistant Response */}
                       {msg.suggestedActions && msg.suggestedActions.length > 0 && (
                         <div className="pt-2 border-t border-surface-container-highest space-y-2">
-                          <div className="text-[10px] font-mono font-bold uppercase text-on-surface-variant">
+                          <div className="text-[10px] font-mono font-bold uppercase text-[#6B6B6B]">
                             Actions Prescrites par l'IA :
                           </div>
                           {msg.suggestedActions.map((act: any, i: number) => (
                             <div
                               key={i}
-                              className="p-2.5 rounded-xl bg-surface-container/60 border border-outline-variant/50 flex items-center justify-between gap-3 text-xs"
+                              className="p-2.5 rounded-[8px] bg-white border border-[#E8E8EC]/50 flex items-center justify-between gap-3 text-xs"
                             >
                               <div>
-                                <span className="font-bold text-on-surface">{act.title}</span>
+                                <span className="font-bold text-[#0A0A0A]">{act.title}</span>
                                 <div className="text-[10px] font-mono text-secondary font-bold">
                                   Impact : {act.impact}
                                 </div>
@@ -382,7 +386,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
 
                       <div
                         className={`text-[9px] font-mono text-right ${
-                          msg.role === 'user' ? 'text-white/80' : 'text-on-surface-variant'
+                          msg.role === 'user' ? 'text-white/80' : 'text-[#6B6B6B]'
                         }`}
                       >
                         {msg.timestamp}
@@ -390,7 +394,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                     </div>
 
                     {msg.role === 'user' && (
-                      <div className="w-8 h-8 rounded-xl bg-primary-fixed text-primary flex items-center justify-center shrink-0 mt-1 shadow-sm font-bold text-xs">
+                      <div className="w-8 h-8 rounded-[8px] bg-primary/8 text-primary flex items-center justify-center shrink-0 mt-1 shadow-sm font-bold text-xs">
                         <User className="w-4 h-4" />
                       </div>
                     )}
@@ -413,7 +417,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                     value={inputPrompt}
                     onChange={(e) => setInputPrompt(e.target.value)}
                     placeholder="Posez une question stratégique (ex: Analyse l’écart de 4,5M FCFA, Rédige le mémo CODIR...)"
-                    className="flex-1 bg-surface-container/60 border border-outline-variant rounded-2xl px-4 py-3 text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary font-medium"
+                    className="flex-1 bg-white border border-[#E8E8EC] rounded-[12px] px-4 py-3 text-xs text-[#0A0A0A] placeholder:text-[#6B6B6B] focus:outline-none focus:border-primary font-medium"
                     disabled={isSending}
                   />
                   <Button
@@ -433,11 +437,11 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
           {/* Quick Prompts & Strategic Recommendations (1 col) */}
           <div className="space-y-4">
             <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 font-bold text-sm text-on-surface">
+              <div className="flex items-center gap-2 font-bold text-sm text-[#0A0A0A]">
                 <Sparkles className="w-4 h-4 text-primary" />
                 <span>Suggestions Exécutives 1-Clic</span>
               </div>
-              <p className="text-[11px] text-on-surface-variant">
+              <p className="text-[11px] text-[#6B6B6B]">
                 Cliquez pour exécuter instantanément une requête d'analyse approfondie :
               </p>
 
@@ -446,10 +450,10 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                   <button
                     key={i}
                     onClick={() => handleSendMessage(p.query)}
-                    className="w-full text-left p-3 rounded-2xl bg-surface-lowest border border-outline-variant/60 hover:border-primary hover:bg-surface-container/60 transition-all text-xs font-bold text-on-surface shadow-sm flex items-center justify-between group"
+                    className="w-full text-left p-3 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] hover:border-primary hover:bg-white transition-all text-xs font-bold text-[#0A0A0A] shadow-sm flex items-center justify-between group"
                   >
                     <span>{p.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-on-surface-variant group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#6B6B6B] group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
                   </button>
                 ))}
               </div>
@@ -460,13 +464,13 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                 <Target className="w-4 h-4" />
                 <span>Objectif de Clôture Q3</span>
               </div>
-              <div className="text-xl font-black text-on-surface font-mono">
+              <div className="text-xl font-black text-[#0A0A0A] font-mono">
                 170,0 M FCFA
               </div>
-              <div className="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-[#F0F0F2] rounded-full overflow-hidden">
                 <div className="h-full bg-secondary rounded-full" style={{ width: '84%' }} />
               </div>
-              <div className="text-[11px] font-mono text-on-surface-variant flex justify-between">
+              <div className="text-[11px] font-mono text-[#6B6B6B] flex justify-between">
                 <span>84% Réalisé</span>
                 <span className="font-bold text-secondary">Forecast : 185,0 M</span>
               </div>
@@ -479,10 +483,10 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
       {activeTab === 'ACTION_CENTER' && (
         <div className="space-y-5">
           {/* Category Filter */}
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-surface-container/70 border border-outline-variant/50 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[12px] bg-white/70 border border-[#E8E8EC]/50 text-xs">
             <div className="flex items-center gap-2">
               <Filter className="w-4 h-4 text-primary" />
-              <span className="font-bold font-mono uppercase text-on-surface-variant">Filtrer par type :</span>
+              <span className="font-bold font-mono uppercase text-[#6B6B6B]">Filtrer par type :</span>
               <div className="flex flex-wrap items-center gap-1.5">
                 {[
                   { id: 'ALL', label: 'Toutes les actions' },
@@ -495,10 +499,10 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-3 py-1 rounded-xl text-xs font-mono font-bold transition-all ${
+                    className={`px-3 py-1 rounded-[8px] text-xs font-mono font-bold transition-all ${
                       selectedCategory === cat.id
                         ? 'bg-primary text-white shadow-sm'
-                        : 'bg-surface-lowest text-on-surface-variant border border-outline-variant/60 hover:text-on-surface'
+                        : 'bg-surface-lowest text-[#6B6B6B] border border-[#E8E8EC] hover:text-[#0A0A0A]'
                     }`}
                   >
                     {cat.label}
@@ -507,7 +511,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
               </div>
             </div>
 
-            <span className="text-[11px] font-mono text-on-surface-variant">
+            <span className="text-[11px] font-mono text-[#6B6B6B]">
               {filteredActions.length} actions affichées
             </span>
           </div>
@@ -520,14 +524,14 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
               return (
                 <div
                   key={col.id}
-                  className={`p-4 rounded-3xl bg-surface-container/40 border ${col.color} space-y-4 min-h-[500px] flex flex-col`}
+                  className={`p-4 rounded-3xl bg-white/40 border ${col.color} space-y-4 min-h-[500px] flex flex-col`}
                 >
                   {/* Column Header */}
                   <div className="flex items-center justify-between pb-3 border-b border-surface-container-highest">
-                    <span className="font-extrabold text-xs text-on-surface font-mono">
+                    <span className="font-bold text-xs text-[#0A0A0A] font-mono">
                       {col.title}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-surface-lowest border border-outline-variant/60 text-on-surface">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-surface-lowest border border-[#E8E8EC] text-[#0A0A0A]">
                       {colActions.length}
                     </span>
                   </div>
@@ -537,13 +541,13 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                     {colActions.map((action: any) => (
                       <div
                         key={action.id}
-                        className="p-4 rounded-2xl bg-surface-lowest border border-outline-variant/70 hover:border-primary/50 transition-all shadow-sm space-y-3 relative group"
+                        className="p-4 rounded-[12px] bg-surface-lowest border border-[#E8E8EC]/70 hover:border-primary/50 transition-all shadow-sm space-y-3 relative group"
                       >
                         {/* Channel & Priority */}
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             {renderChannelIcon(action.channelKey)}
-                            <span className="text-[11px] font-mono font-bold text-on-surface-variant truncate max-w-[120px]">
+                            <span className="text-[11px] font-mono font-bold text-[#6B6B6B] truncate max-w-[120px]">
                               {action.channel}
                             </span>
                           </div>
@@ -554,7 +558,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                                 ? 'error'
                                 : action.priority === 'HIGH'
                                 ? 'warning'
-                                : 'olive'
+                                : 'green'
                             }
                             size="sm"
                           >
@@ -564,18 +568,18 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
 
                         {/* Title & Description */}
                         <div>
-                          <h4 className="font-bold text-xs text-on-surface line-clamp-2 leading-snug">
+                          <h4 className="font-bold text-xs text-[#0A0A0A] line-clamp-2 leading-snug">
                             {action.title}
                           </h4>
-                          <p className="text-[11px] text-on-surface-variant mt-1 line-clamp-2 leading-relaxed">
+                          <p className="text-[11px] text-[#6B6B6B] mt-1 line-clamp-2 leading-relaxed">
                             {action.description}
                           </p>
                         </div>
 
                         {/* Impact Revenue in FCFA */}
-                        <div className="p-2 rounded-xl bg-secondary-container/30 border border-secondary/20 flex items-center justify-between text-xs font-mono">
-                          <span className="text-[10px] text-on-surface-variant uppercase font-bold">Gain Estimé</span>
-                          <span className="font-extrabold text-secondary text-sm">
+                        <div className="p-2 rounded-[8px] bg-[#20970B]/10/30 border border-secondary/20 flex items-center justify-between text-xs font-mono">
+                          <span className="text-[10px] text-[#6B6B6B] uppercase font-bold">Gain Estimé</span>
+                          <span className="font-bold text-secondary text-sm">
                             {action.estimatedRevenueImpactFormatted}
                           </span>
                         </div>
@@ -583,10 +587,10 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                         {/* Footer: Owner, Effort & Status Buttons */}
                         <div className="pt-2 border-t border-surface-container-highest/60 flex items-center justify-between text-xs">
                           <div className="flex items-center gap-1.5">
-                            <div className="w-6 h-6 rounded-full bg-primary-fixed text-primary font-bold text-[10px] flex items-center justify-center">
+                            <div className="w-6 h-6 rounded-full bg-primary/8 text-primary font-bold text-[10px] flex items-center justify-center">
                               {action.owner?.initials || 'MK'}
                             </div>
-                            <span className="text-[10px] text-on-surface-variant font-mono">
+                            <span className="text-[10px] text-[#6B6B6B] font-mono">
                               Effort : <strong>{action.effort}</strong>
                             </span>
                           </div>
@@ -604,12 +608,12 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
 
                         {/* Move Actions Switcher */}
                         <div className="pt-2 flex items-center justify-between gap-1 text-[10px] font-mono border-t border-surface-container-highest/40">
-                          <span className="text-on-surface-variant">Déplacer :</span>
+                          <span className="text-[#6B6B6B]">Déplacer :</span>
                           <div className="flex items-center gap-1">
                             {col.id !== 'BACKLOG' && (
                               <button
                                 onClick={() => handleMoveStatus(action.id, 'BACKLOG')}
-                                className="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-container-highest text-on-surface-variant"
+                                className="px-1.5 py-0.5 rounded bg-white hover:bg-[#F0F0F2] text-[#6B6B6B]"
                               >
                                 ← Backlog
                               </button>
@@ -617,7 +621,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                             {col.id === 'BACKLOG' && (
                               <button
                                 onClick={() => handleMoveStatus(action.id, 'IN_PROGRESS')}
-                                className="px-1.5 py-0.5 rounded bg-primary-fixed text-primary font-bold hover:bg-primary hover:text-white transition-colors"
+                                className="px-1.5 py-0.5 rounded bg-primary/8 text-primary font-bold hover:bg-primary hover:text-white transition-colors"
                               >
                                 En Cours →
                               </button>
@@ -625,7 +629,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                             {col.id === 'IN_PROGRESS' && (
                               <button
                                 onClick={() => handleMoveStatus(action.id, 'CODIR_VALIDATED')}
-                                className="px-1.5 py-0.5 rounded bg-secondary-container text-secondary font-bold hover:bg-secondary hover:text-white transition-colors"
+                                className="px-1.5 py-0.5 rounded bg-[#20970B]/10 text-secondary font-bold hover:bg-secondary hover:text-white transition-colors"
                               >
                                 CODIR →
                               </button>
@@ -644,7 +648,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                     ))}
 
                     {colActions.length === 0 && (
-                      <div className="p-8 text-center border-2 border-dashed border-outline-variant/60 rounded-2xl text-on-surface-variant text-xs font-mono">
+                      <div className="p-8 text-center border-2 border-dashed border-[#E8E8EC] rounded-[12px] text-[#6B6B6B] text-xs font-mono">
                         Aucune action dans cette colonne
                       </div>
                     )}
@@ -669,21 +673,21 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
       >
         <div className="space-y-5">
           {isLoadingBrief ? (
-            <div className="p-12 text-center space-y-3 font-mono text-xs text-on-surface-variant">
+            <div className="p-12 text-center space-y-3 font-mono text-xs text-[#6B6B6B]">
               <RefreshCw className="w-6 h-6 animate-spin mx-auto text-primary" />
               <div>Génération du brief opérationnel par l'IA en cours...</div>
             </div>
           ) : (
             <div className="space-y-4">
               {/* Header meta */}
-              <div className="p-4 rounded-2xl bg-surface-container border border-outline-variant flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+              <div className="p-4 rounded-[12px] bg-white border border-[#E8E8EC] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
                 <div>
-                  <span className="text-on-surface-variant">Canal cible :</span>{' '}
-                  <strong className="text-on-surface">{selectedBriefAction?.channel}</strong>
+                  <span className="text-[#6B6B6B]">Canal cible :</span>{' '}
+                  <strong className="text-[#0A0A0A]">{selectedBriefAction?.channel}</strong>
                 </div>
                 <div>
-                  <span className="text-on-surface-variant">Responsable :</span>{' '}
-                  <strong className="text-on-surface">{selectedBriefAction?.owner?.name}</strong>
+                  <span className="text-[#6B6B6B]">Responsable :</span>{' '}
+                  <strong className="text-[#0A0A0A]">{selectedBriefAction?.owner?.name}</strong>
                 </div>
                 <div className="text-secondary font-bold">
                   Impact : {selectedBriefAction?.estimatedRevenueImpactFormatted}
@@ -695,10 +699,10 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                 {briefContent?.sections?.map((sec: any, idx: number) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl bg-surface-lowest border border-outline-variant/60 space-y-2 relative group"
+                    className="p-4 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] space-y-2 relative group"
                   >
                     <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-xs text-on-surface font-mono">
+                      <h4 className="font-bold text-xs text-[#0A0A0A] font-mono">
                         {sec.title}
                       </h4>
                       <button
@@ -707,7 +711,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                           setCopiedSection(idx);
                           setTimeout(() => setCopiedSection(null), 2000);
                         }}
-                        className="text-[10px] font-mono text-on-surface-variant hover:text-primary flex items-center gap-1"
+                        className="text-[10px] font-mono text-[#6B6B6B] hover:text-primary flex items-center gap-1"
                       >
                         {copiedSection === idx ? (
                           <>
@@ -722,7 +726,7 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                         )}
                       </button>
                     </div>
-                    <p className="text-xs text-on-surface-variant leading-relaxed whitespace-pre-wrap">
+                    <p className="text-xs text-[#6B6B6B] leading-relaxed whitespace-pre-wrap">
                       {sec.content}
                     </p>
                   </div>
@@ -751,18 +755,24 @@ Je peux analyser vos écarts de chiffre d'affaires, auditer le churn, rédiger v
                   </Button>
                   <Button
                     variant="primary"
-                    leftIcon={<CheckCircle2 className="w-4 h-4" />}
+                    leftIcon={<Layers className="w-4 h-4" />}
                     onClick={() => {
                       if (selectedBriefAction) {
                         handleMoveStatus(selectedBriefAction.id, 'IN_PROGRESS');
+                        navigate(
+                          `/campaigns?actionId=${selectedBriefAction.id}&name=${encodeURIComponent(
+                            selectedBriefAction.title
+                          )}&channel=${encodeURIComponent(selectedBriefAction.channel || '')}`
+                        );
                       }
                       setSelectedBriefAction(null);
                       setBriefContent(null);
                     }}
                   >
-                    Déclencher l'Exécution
+                    Lancer en Campagne →
                   </Button>
                 </div>
+
               </div>
             </div>
           )}

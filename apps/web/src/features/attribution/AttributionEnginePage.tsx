@@ -126,17 +126,17 @@ export const AttributionEnginePage: React.FC = () => {
   return (
     <div className="space-y-6 pb-20">
       {/* 1. Header & Attribution Engine Intro */}
-      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-tertiary-fixed/25 border border-outline-variant p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
+      <div className="bg-gradient-to-r from-surface-container via-surface-container-low to-tertiary-fixed/25 border border-[#E8E8EC] p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-tertiary-fixed text-tertiary-on-container text-xs font-bold uppercase tracking-wider mb-2 font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F59E0B]/10 text-[#F59E0B] text-xs font-bold uppercase tracking-wider mb-2 font-mono">
               <Sparkles className="w-3.5 h-3.5" />
               Moteur d'Attribution Multi-Touch & Rentabilité Réelle
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-on-surface tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] tracking-tight">
               Revenue Attribution Engine
             </h1>
-            <p className="text-xs sm:text-sm text-on-surface-variant mt-1 max-w-2xl font-medium">
+            <p className="text-xs sm:text-sm text-[#6B6B6B] mt-1 max-w-2xl font-medium">
               Mesurez l'impact réel de chaque point de contact sur le chiffre d'affaires encaissé et éliminez les biais des modèles Last-Touch classiques.
             </p>
           </div>
@@ -156,7 +156,7 @@ export const AttributionEnginePage: React.FC = () => {
         {/* 2. Interactive 6-Model Selector (Pills) */}
         <div className="pt-2 border-t border-surface-container-highest/60 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold font-mono uppercase text-on-surface-variant flex items-center gap-1.5">
+            <span className="text-xs font-bold font-mono uppercase text-[#6B6B6B] flex items-center gap-1.5">
               <Filter className="w-3.5 h-3.5 text-primary" />
               Sélection du Modèle d'Attribution en Direct :
             </span>
@@ -177,10 +177,10 @@ export const AttributionEnginePage: React.FC = () => {
               <button
                 key={m.id}
                 onClick={() => setActiveModel(m.id as AttributionModelKey)}
-                className={`px-3.5 py-2 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 border shadow-sm ${
+                className={`px-3.5 py-2 rounded-[12px] text-xs font-bold transition-all flex items-center gap-2 border shadow-sm ${
                   activeModel === m.id
-                    ? 'bg-primary text-white border-primary shadow-glow-terracotta'
-                    : 'bg-surface-lowest text-on-surface-variant border-outline-variant/60 hover:border-primary/40 hover:text-on-surface'
+                    ? 'bg-primary text-white border-primary shadow-btn-glow'
+                    : 'bg-surface-lowest text-[#6B6B6B] border-[#E8E8EC] hover:border-primary/40 hover:text-[#0A0A0A]'
                 }`}
               >
                 <span>{m.label}</span>
@@ -188,7 +188,7 @@ export const AttributionEnginePage: React.FC = () => {
                   className={`text-[9px] font-mono px-1.5 py-0.5 rounded-full ${
                     activeModel === m.id
                       ? 'bg-white/20 text-white'
-                      : 'bg-surface-container text-on-surface-variant'
+                      : 'bg-white text-[#6B6B6B]'
                   }`}
                 >
                   {m.tag}
@@ -199,17 +199,17 @@ export const AttributionEnginePage: React.FC = () => {
 
           {/* Model Description Box */}
           {modelInfo && (
-            <div className="p-3.5 rounded-2xl bg-surface-lowest/90 border border-outline-variant/60 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-200">
+            <div className="p-3.5 rounded-[12px] bg-surface-lowest/90 border border-[#E8E8EC] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in duration-200">
               <div className="space-y-0.5">
-                <div className="font-bold text-on-surface flex items-center gap-2">
+                <div className="font-bold text-[#0A0A0A] flex items-center gap-2">
                   <span className="text-primary font-mono">{modelInfo.name}</span>
-                  <span className="text-[10px] text-on-surface-variant font-normal">({modelInfo.tag})</span>
+                  <span className="text-[10px] text-[#6B6B6B] font-normal">({modelInfo.tag})</span>
                 </div>
-                <p className="text-on-surface-variant text-[11px] leading-relaxed">
+                <p className="text-[#6B6B6B] text-[11px] leading-relaxed">
                   {modelInfo.description}
                 </p>
               </div>
-              <div className="text-[10px] font-mono text-primary bg-primary-fixed/40 px-2.5 py-1 rounded-xl shrink-0 border border-primary/20 font-bold">
+              <div className="text-[10px] font-mono text-primary bg-primary/8/40 px-2.5 py-1 rounded-[8px] shrink-0 border border-primary/20 font-bold">
                 {modelInfo.formula}
               </div>
             </div>
@@ -220,10 +220,10 @@ export const AttributionEnginePage: React.FC = () => {
       {/* 3. Hero KPI Summary Banner */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-2">
-          <div className="text-xs font-bold font-mono uppercase text-on-surface-variant">
+          <div className="text-xs font-bold font-mono uppercase text-[#6B6B6B]">
             CA Attribué ({activeModel === 'MARKOV_DATA_DRIVEN' ? 'Markov' : activeModel})
           </div>
-          <div className="text-2xl font-black text-on-surface font-mono">
+          <div className="text-2xl font-black text-[#0A0A0A] font-mono">
             {kpis?.totalAttributedRevenueFormatted || '142,5 M XOF'}
           </div>
           <div className="text-[11px] text-secondary font-bold font-mono flex items-center gap-1">
@@ -232,22 +232,22 @@ export const AttributionEnginePage: React.FC = () => {
         </Card>
 
         <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-2">
-          <div className="text-xs font-bold font-mono uppercase text-on-surface-variant">
+          <div className="text-xs font-bold font-mono uppercase text-[#6B6B6B]">
             ROAS Global Attribué
           </div>
           <div className="text-2xl font-black text-secondary font-mono">
             {kpis?.averageRoas || 4.8}x
           </div>
-          <div className="text-[11px] text-on-surface-variant font-mono">
-            Dépense totale : <strong className="text-on-surface">{kpis?.totalSpendFormatted || '29,7 M XOF'}</strong>
+          <div className="text-[11px] text-[#6B6B6B] font-mono">
+            Dépense totale : <strong className="text-[#0A0A0A]">{kpis?.totalSpendFormatted || '29,7 M XOF'}</strong>
           </div>
         </Card>
 
         <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-2">
-          <div className="text-xs font-bold font-mono uppercase text-on-surface-variant">
+          <div className="text-xs font-bold font-mono uppercase text-[#6B6B6B]">
             Canal N°1 en Rentabilité
           </div>
-          <div className="text-sm font-extrabold text-on-surface mt-1">
+          <div className="text-sm font-bold text-[#0A0A0A] mt-1">
             WhatsApp Business API
           </div>
           <div className="text-[11px] font-mono text-secondary font-bold">
@@ -259,10 +259,10 @@ export const AttributionEnginePage: React.FC = () => {
           <div className="text-xs font-bold font-mono uppercase text-primary">
             Insight Biais Last-Touch
           </div>
-          <div className="text-xs font-bold text-on-surface leading-tight mt-1">
+          <div className="text-xs font-bold text-[#0A0A0A] leading-tight mt-1">
             Meta Ads sous-évalué de +54%
           </div>
-          <p className="text-[10px] text-on-surface-variant leading-tight">
+          <p className="text-[10px] text-[#6B6B6B] leading-tight">
             Génère la majorité des leads initiaux mais ignoré par le Last-Touch.
           </p>
         </Card>
@@ -270,21 +270,21 @@ export const AttributionEnginePage: React.FC = () => {
 
       {/* 4. Interactive Budget Reallocation Simulator (Collapsible) */}
       {isSimulatorOpen && simulationResult && (
-        <div className="p-6 rounded-3xl bg-surface-container border border-primary/30 shadow-lg space-y-6 animate-in slide-in-from-top duration-300">
+        <div className="p-6 rounded-3xl bg-white border border-primary/30 shadow-lg space-y-6 animate-in slide-in-from-top duration-300">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-surface-container-highest pb-4">
             <div>
-              <div className="flex items-center gap-2 font-bold text-lg text-on-surface">
+              <div className="flex items-center gap-2 font-bold text-lg text-[#0A0A0A]">
                 <SlidersHorizontal className="w-5 h-5 text-primary" />
                 <span>Simulateur d'Optimisation Budgétaire Prédictif</span>
               </div>
-              <p className="text-xs text-on-surface-variant mt-0.5">
+              <p className="text-xs text-[#6B6B6B] mt-0.5">
                 Ajustez les budgets alloués par canal pour visualiser en temps réel l'impact marginal sur le chiffre d'affaires.
               </p>
             </div>
 
-            <div className="flex items-center gap-4 bg-surface-lowest px-4 py-2 rounded-2xl border border-outline-variant/60">
+            <div className="flex items-center gap-4 bg-surface-lowest px-4 py-2 rounded-[12px] border border-[#E8E8EC]">
               <div className="text-right">
-                <div className="text-[10px] font-mono text-on-surface-variant uppercase">Gain Net Projeté</div>
+                <div className="text-[10px] font-mono text-[#6B6B6B] uppercase">Gain Net Projeté</div>
                 <div className="text-lg font-black text-secondary font-mono">
                   {simulationResult.revenueDeltaFormatted} ({simulationResult.revenueDeltaPercentage > 0 ? '+' : ''}{simulationResult.revenueDeltaPercentage}%)
                 </div>
@@ -305,15 +305,15 @@ export const AttributionEnginePage: React.FC = () => {
               };
 
               return (
-                <div key={key} className="p-4 rounded-2xl bg-surface-lowest border border-outline-variant/60 space-y-3">
+                <div key={key} className="p-4 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] space-y-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       {renderChannelLogo(key)}
-                      <span className="font-bold text-xs text-on-surface">
+                      <span className="font-bold text-xs text-[#0A0A0A]">
                         {channelNames[key] || key}
                       </span>
                     </div>
-                    <span className="font-mono font-extrabold text-xs text-primary">
+                    <span className="font-mono font-bold text-xs text-primary">
                       {(budget / 1000000).toFixed(1)} M FCFA
                     </span>
                   </div>
@@ -325,10 +325,10 @@ export const AttributionEnginePage: React.FC = () => {
                     step={250000}
                     value={budget}
                     onChange={(e) => handleSliderChange(key, Number(e.target.value))}
-                    className="w-full h-2 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary"
+                    className="w-full h-2 bg-white rounded-lg appearance-none cursor-pointer accent-primary"
                   />
 
-                  <div className="flex justify-between text-[10px] text-on-surface-variant font-mono">
+                  <div className="flex justify-between text-[10px] text-[#6B6B6B] font-mono">
                     <span>Min : 0.5M</span>
                     <span className="text-secondary font-bold">
                       CA Est. : {((budget * (key === 'whatsapp' ? 12.8 : key === 'google_ads' ? 5.6 : 4.4)) / 1000000).toFixed(1)}M
@@ -340,7 +340,7 @@ export const AttributionEnginePage: React.FC = () => {
             })}
           </div>
 
-          <div className="pt-3 border-t border-surface-container-highest flex items-center justify-between text-xs font-mono text-on-surface-variant">
+          <div className="pt-3 border-t border-surface-container-highest flex items-center justify-between text-xs font-mono text-[#6B6B6B]">
             <span>Budget Total Simulé : <strong>{simulationResult.simulatedTotalSpendFormatted}</strong></span>
             <span className="text-secondary font-bold">CA Total Prévisionnel : {simulationResult.simulatedTotalRevenueFormatted}</span>
           </div>
@@ -351,15 +351,15 @@ export const AttributionEnginePage: React.FC = () => {
       <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-5">
         <div className="flex items-center justify-between border-b border-surface-container-highest pb-4">
           <div>
-            <div className="flex items-center gap-2 font-bold text-base text-on-surface">
+            <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A]">
               <Layers className="w-4 h-4 text-primary" />
               <span>Diagramme de Flux du Revenu (Journey Flow Sankey)</span>
             </div>
-            <p className="text-xs text-on-surface-variant mt-0.5">
+            <p className="text-xs text-[#6B6B6B] mt-0.5">
               Traçabilité complète : Du premier point de contact publicitaire jusqu'au closing et encaissement financier.
             </p>
           </div>
-          <Badge variant="olive" size="sm">
+          <Badge variant="green" size="sm">
             4 Étapes Unifiées
           </Badge>
         </div>
@@ -368,30 +368,30 @@ export const AttributionEnginePage: React.FC = () => {
           {summaryData?.journeyFlow?.map((step: any, i: number) => (
             <div
               key={step.stage}
-              className="p-4 rounded-2xl bg-surface-lowest border border-outline-variant/60 relative space-y-3 shadow-sm hover:border-primary/40 transition-all group"
+              className="p-4 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] relative space-y-3 shadow-sm hover:border-primary/40 transition-all group"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold font-mono uppercase text-primary">
                   Étape {i + 1}
                 </span>
-                <span className="text-[10px] font-mono text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">
+                <span className="text-[10px] font-mono text-[#6B6B6B] bg-white px-2 py-0.5 rounded">
                   {step.dropoffRate}
                 </span>
               </div>
 
               <div>
-                <h4 className="font-bold text-xs text-on-surface">{step.label}</h4>
-                <div className="text-sm font-black text-on-surface font-mono mt-1">
+                <h4 className="font-bold text-xs text-[#0A0A0A]">{step.label}</h4>
+                <div className="text-sm font-black text-[#0A0A0A] font-mono mt-1">
                   {step.volume}
                 </div>
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-surface-container-highest/60 text-[11px]">
-                <div className="text-[10px] font-mono text-on-surface-variant uppercase font-bold">
+                <div className="text-[10px] font-mono text-[#6B6B6B] uppercase font-bold">
                   Top Canaux Actifs :
                 </div>
                 {step.topChannels.map((ch: string, j: number) => (
-                  <div key={j} className="text-xs text-on-surface flex items-center gap-1.5 font-medium">
+                  <div key={j} className="text-xs text-[#0A0A0A] flex items-center gap-1.5 font-medium">
                     <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                     <span>{ch}</span>
                   </div>
@@ -406,14 +406,14 @@ export const AttributionEnginePage: React.FC = () => {
       <Card variant="glass" padding="none" className="bg-white/95 shadow-sm overflow-hidden">
         <div className="p-5 border-b border-surface-container-highest flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 className="font-bold text-base text-on-surface">
+            <h3 className="font-bold text-base text-[#0A0A0A]">
               Performance & Attribution Détaillée par Canal
             </h3>
-            <p className="text-xs text-on-surface-variant">
+            <p className="text-xs text-[#6B6B6B]">
               Calculé sous le modèle <strong>{modelInfo?.name || 'Markov Data-Driven'}</strong>
             </p>
           </div>
-          <span className="text-xs font-mono text-on-surface-variant">
+          <span className="text-xs font-mono text-[#6B6B6B]">
             6 canaux audités
           </span>
         </div>
@@ -421,7 +421,7 @@ export const AttributionEnginePage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-surface-container-highest bg-surface-container/60 text-[11px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">
+              <tr className="border-b border-surface-container-highest bg-white text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6B6B]">
                 <th className="py-3.5 px-4">Canal d'Acquisition</th>
                 <th className="py-3.5 px-4">Budget Dépensé</th>
                 <th className="py-3.5 px-4">CA Attribué</th>
@@ -433,36 +433,36 @@ export const AttributionEnginePage: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-surface-container-highest/60 text-xs">
               {summaryData?.channels?.map((c: any) => (
-                <tr key={c.id} className="hover:bg-surface-container/50 transition-colors">
+                <tr key={c.id} className="hover:bg-white/50 transition-colors">
                   {/* Channel with Logo */}
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-surface-container flex items-center justify-center shrink-0 shadow-sm border border-outline-variant/40">
+                      <div className="w-8 h-8 rounded-[8px] bg-white flex items-center justify-center shrink-0 shadow-sm border border-[#E8E8EC]">
                         {renderChannelLogo(c.id)}
                       </div>
-                      <span className="font-bold text-on-surface text-xs">{c.name}</span>
+                      <span className="font-bold text-[#0A0A0A] text-xs">{c.name}</span>
                     </div>
                   </td>
 
                   {/* Spend */}
-                  <td className="py-3.5 px-4 font-mono text-on-surface-variant font-medium">
+                  <td className="py-3.5 px-4 font-mono text-[#6B6B6B] font-medium">
                     {c.spendFormatted}
                   </td>
 
                   {/* Attributed Revenue */}
-                  <td className="py-3.5 px-4 font-mono font-extrabold text-on-surface">
+                  <td className="py-3.5 px-4 font-mono font-bold text-[#0A0A0A]">
                     {c.attributedRevenueFormatted}
                   </td>
 
                   {/* ROAS */}
                   <td className="py-3.5 px-4">
-                    <span className="font-mono font-bold text-secondary bg-secondary-container px-2.5 py-1 rounded-full text-xs">
+                    <span className="font-mono font-bold text-secondary bg-[#20970B]/10 px-2.5 py-1 rounded-full text-xs">
                       {c.roas}x ROAS
                     </span>
                   </td>
 
                   {/* CAC */}
-                  <td className="py-3.5 px-4 font-mono text-on-surface-variant">
+                  <td className="py-3.5 px-4 font-mono text-[#6B6B6B]">
                     {c.cacFormatted}
                   </td>
 
@@ -470,7 +470,7 @@ export const AttributionEnginePage: React.FC = () => {
                   <td className="py-3.5 px-4">
                     <div className="flex items-center gap-2">
                       <span className="font-mono font-bold text-xs">{c.shareOfRevenue}%</span>
-                      <div className="w-16 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                      <div className="w-16 h-1.5 bg-[#F0F0F2] rounded-full overflow-hidden">
                         <div
                           className="h-full bg-primary rounded-full"
                           style={{ width: `${c.shareOfRevenue * 2.5}%` }}
@@ -492,7 +492,7 @@ export const AttributionEnginePage: React.FC = () => {
                         {c.deltaVsLastTouch}%
                       </span>
                     ) : (
-                      <span className="font-mono text-on-surface-variant text-xs">0% (Réf.)</span>
+                      <span className="font-mono text-[#6B6B6B] text-xs">0% (Réf.)</span>
                     )}
                   </td>
                 </tr>
@@ -505,11 +505,11 @@ export const AttributionEnginePage: React.FC = () => {
       {/* 7. Detailed Top Active Campaigns */}
       <Card variant="glass" padding="lg" className="bg-white/95 shadow-sm space-y-4">
         <div className="flex items-center justify-between border-b border-surface-container-highest pb-3">
-          <div className="flex items-center gap-2 font-bold text-base text-on-surface">
+          <div className="flex items-center gap-2 font-bold text-base text-[#0A0A0A]">
             <Zap className="w-4 h-4 text-primary" />
             <span>Top 5 Campagnes Actives & Recommandations d'Arbitrage</span>
           </div>
-          <span className="text-xs font-mono text-on-surface-variant">
+          <span className="text-xs font-mono text-[#6B6B6B]">
             {campaignsData.length} campagnes pilotées
           </span>
         </div>
@@ -518,30 +518,30 @@ export const AttributionEnginePage: React.FC = () => {
           {campaignsData.map((cmp) => (
             <div
               key={cmp.id}
-              className="p-4 rounded-2xl bg-surface-lowest border border-outline-variant/60 hover:border-primary/40 transition-all space-y-2 shadow-sm"
+              className="p-4 rounded-[12px] bg-surface-lowest border border-[#E8E8EC] hover:border-primary/40 transition-all space-y-2 shadow-sm"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-surface-container flex items-center justify-center shrink-0 border border-outline-variant/40">
+                  <div className="w-8 h-8 rounded-[8px] bg-white flex items-center justify-center shrink-0 border border-[#E8E8EC]">
                     {renderChannelLogo(cmp.channelId)}
                   </div>
                   <div>
-                    <h4 className="font-bold text-xs text-on-surface">{cmp.name}</h4>
-                    <span className="text-[10px] text-on-surface-variant font-mono">{cmp.channel}</span>
+                    <h4 className="font-bold text-xs text-[#0A0A0A]">{cmp.name}</h4>
+                    <span className="text-[10px] text-[#6B6B6B] font-mono">{cmp.channel}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 text-xs font-mono">
                   <span>Dépense : <strong>{(cmp.spend / 1000000).toFixed(1)}M</strong></span>
                   <span className="text-primary font-bold">CA : {(cmp.revenueAttributed / 1000000).toFixed(1)}M FCFA</span>
-                  <span className="bg-secondary-container text-secondary px-2 py-0.5 rounded-full font-bold">
+                  <span className="bg-[#20970B]/10 text-secondary px-2 py-0.5 rounded-full font-bold">
                     {cmp.roas}x ROAS
                   </span>
                 </div>
               </div>
 
               <div className="pt-2 border-t border-surface-container-highest/60 flex items-center justify-between text-xs">
-                <div className="text-[11px] text-on-surface-variant flex items-center gap-1.5">
+                <div className="text-[11px] text-[#6B6B6B] flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-secondary shrink-0" />
                   <span><strong>Action Recommandée :</strong> {cmp.recommendation}</span>
                 </div>

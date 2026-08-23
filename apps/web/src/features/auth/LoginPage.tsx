@@ -70,13 +70,13 @@ export const LoginPage: React.FC = () => {
 
       {/* Brand Header */}
       <div className="text-center mb-8 relative z-10">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white text-2xl font-black shadow-glow-terracotta mb-4">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-[12px] bg-gradient-to-br from-primary to-primary-container text-white text-2xl font-black shadow-btn-glow mb-4">
           Y
         </div>
-        <h1 className="text-3xl font-extrabold text-on-surface tracking-tight">
+        <h1 className="text-3xl font-bold text-[#0A0A0A] tracking-tight">
           YADEC Growth OS
         </h1>
-        <p className="text-sm text-on-surface-variant mt-1 font-medium">
+        <p className="text-sm text-[#6B6B6B] mt-1 font-medium">
           Revenue Marketing Intelligence & Growth Operating System
         </p>
       </div>
@@ -84,14 +84,14 @@ export const LoginPage: React.FC = () => {
       {/* Login Card */}
       <Card variant="glass" padding="xl" className="w-full max-w-md relative z-10 shadow-2xl">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-on-surface">Connexion Sécurisée</h2>
-          <p className="text-xs text-on-surface-variant mt-0.5">
+          <h2 className="text-xl font-bold text-[#0A0A0A]">Connexion Sécurisée</h2>
+          <p className="text-xs text-[#6B6B6B] mt-0.5">
             Accédez à votre espace de pilotage de la croissance
           </p>
         </div>
 
         {error && (
-          <div className="mb-5 p-3.5 rounded-xl bg-semantic-error-container text-semantic-on-error-container text-xs font-medium border border-semantic-error/20">
+          <div className="mb-5 p-3.5 rounded-[8px] bg-[#EF4444]/10 text-[#EF4444] text-xs font-medium border border-semantic-error/20">
             {error}
           </div>
         )}
@@ -130,7 +130,7 @@ export const LoginPage: React.FC = () => {
           </div>
         </form>
 
-        <div className="mt-6 pt-5 border-t border-surface-container-highest/80 flex items-center justify-between text-xs text-on-surface-variant">
+        <div className="mt-6 pt-5 border-t border-surface-container-highest/80 flex items-center justify-between text-xs text-[#6B6B6B]">
           <div className="flex items-center gap-1.5 font-medium">
             <ShieldCheck className="w-4 h-4 text-primary" />
             <span>Sécurisé TLS / RBAC</span>
@@ -141,7 +141,7 @@ export const LoginPage: React.FC = () => {
         </div>
       </Card>
 
-      <div className="mt-8 text-xs text-on-surface-variant font-mono">
+      <div className="mt-8 text-xs text-[#6B6B6B] font-mono">
         Architecte de Croissance • YADEC Consulting
       </div>
     </div>

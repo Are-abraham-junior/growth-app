@@ -4,7 +4,7 @@ import { twMerge } from 'tailwind-merge';
 import { UserRole, UserStatus } from '@yadec/shared';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'terracotta' | 'olive' | 'teal' | 'success' | 'warning' | 'error' | 'neutral';
+  variant?: 'primary' | 'green' | 'amber' | 'success' | 'warning' | 'error' | 'neutral';
   size?: 'sm' | 'md';
 }
 
@@ -16,18 +16,18 @@ export const Badge: React.FC<BadgeProps> = ({
   ...props
 }) => {
   const variantClasses = {
-    terracotta: 'bg-primary-fixed text-primary-on-container border border-primary/20',
-    olive: 'bg-secondary-container text-secondary-on-container font-semibold',
-    teal: 'bg-tertiary-fixed text-tertiary-on-container font-semibold',
-    success: 'bg-semantic-success-container text-semantic-on-success-container',
-    warning: 'bg-semantic-warning-container text-semantic-on-warning-container',
-    error: 'bg-semantic-error-container text-semantic-on-error-container',
-    neutral: 'bg-surface-container-highest text-on-surface-variant border border-outline-variant/50',
+    primary: 'bg-primary/8 text-primary font-semibold',
+    green: 'bg-[#20970B]/10 text-[#20970B] font-semibold',
+    amber: 'bg-[#F59E0B]/10 text-[#F59E0B] font-semibold',
+    success: 'bg-[#10B981]/10 text-[#10B981]',
+    warning: 'bg-[#F59E0B]/10 text-[#F59E0B]',
+    error: 'bg-[#EF4444]/10 text-[#EF4444]',
+    neutral: 'bg-[#F0F0F2] text-[#6B6B6B]',
   };
 
   const sizeClasses = {
-    sm: 'text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider',
-    md: 'text-xs px-2.5 py-1 rounded-full font-medium',
+    sm: 'text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase tracking-wider',
+    md: 'text-[12px] px-2.5 py-1 rounded-full font-medium',
   };
 
   return (
@@ -51,37 +51,37 @@ export const RoleBadge: React.FC<{ role: UserRole }> = ({ role }) => {
   switch (role) {
     case UserRole.SUPER_ADMIN:
       return (
-        <Badge variant="terracotta" size="sm" className="bg-[#9F4122] text-white border-0">
+        <Badge variant="primary" size="sm" className="bg-primary text-white">
           Super Admin
         </Badge>
       );
     case UserRole.ADMIN:
       return (
-        <Badge variant="terracotta" size="sm">
+        <Badge variant="primary" size="sm">
           Admin
         </Badge>
       );
     case UserRole.CMO:
       return (
-        <Badge variant="olive" size="sm">
+        <Badge variant="green" size="sm">
           CMO
         </Badge>
       );
     case UserRole.DG:
       return (
-        <Badge variant="teal" size="sm">
+        <Badge variant="amber" size="sm">
           DG
         </Badge>
       );
     case UserRole.COMMERCIAL_DIR:
       return (
-        <Badge variant="olive" size="sm">
+        <Badge variant="green" size="sm">
           Dir. Commercial
         </Badge>
       );
     case UserRole.DIGITAL_MANAGER:
       return (
-        <Badge variant="teal" size="sm">
+        <Badge variant="primary" size="sm">
           Resp. Digital
         </Badge>
       );
@@ -105,7 +105,7 @@ export const StatusBadge: React.FC<{ status: UserStatus }> = ({ status }) => {
     case UserStatus.ACTIVE:
       return (
         <Badge variant="success" size="sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-semantic-success animate-pulse" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
           Actif
         </Badge>
       );

@@ -91,13 +91,13 @@ export const SetupWizardPage: React.FC = () => {
 
       {/* Brand Header */}
       <div className="text-center mb-8 relative z-10">
-        <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white text-2xl font-black shadow-glow-terracotta mb-4">
+        <div className="inline-flex items-center justify-center w-14 h-14 rounded-[12px] bg-gradient-to-br from-primary to-primary-container text-white text-2xl font-black shadow-btn-glow mb-4">
           Y
         </div>
-        <h1 className="text-3xl font-extrabold text-on-surface tracking-tight">
+        <h1 className="text-3xl font-bold text-[#0A0A0A] tracking-tight">
           YADEC Growth OS
         </h1>
-        <p className="text-sm text-on-surface-variant mt-1 font-medium">
+        <p className="text-sm text-[#6B6B6B] mt-1 font-medium">
           Assistant de configuration initiale — Création du Super Administrateur
         </p>
       </div>
@@ -114,7 +114,7 @@ export const SetupWizardPage: React.FC = () => {
             >
               {step === 2 ? <CheckCircle2 className="w-4 h-4" /> : '1'}
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
               Organisation & Devise
             </span>
           </div>
@@ -125,20 +125,20 @@ export const SetupWizardPage: React.FC = () => {
             <div
               className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                 step === 2
-                  ? 'bg-primary text-white shadow-glow-terracotta'
-                  : 'bg-surface-container-highest text-on-surface-variant'
+                  ? 'bg-primary text-white shadow-btn-glow'
+                  : 'bg-[#F0F0F2] text-[#6B6B6B]'
               }`}
             >
               2
             </div>
-            <span className="text-xs font-bold uppercase tracking-wider text-on-surface">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0A0A0A]">
               Super Administrateur
             </span>
           </div>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 rounded-xl bg-semantic-error-container text-semantic-on-error-container text-xs font-medium border border-semantic-error/20 flex items-center gap-2">
+          <div className="mb-6 p-4 rounded-[8px] bg-[#EF4444]/10 text-[#EF4444] text-xs font-medium border border-semantic-error/20 flex items-center gap-2">
             <span className="font-bold">Erreur :</span> {error}
           </div>
         )}
@@ -163,14 +163,14 @@ export const SetupWizardPage: React.FC = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5 font-sans">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-1.5 font-sans">
                   Devise Principale
                 </label>
                 <select
                   name="currency"
                   value={formData.currency}
                   onChange={handleChange}
-                  className="w-full bg-surface-lowest/90 border border-outline-variant/80 text-on-surface text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="w-full bg-surface-lowest/90 border border-[#E8E8EC]/80 text-[#0A0A0A] text-sm rounded-[8px] px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 >
                   <option value="XOF">FCFA (XOF - Afrique de l'Ouest)</option>
                   <option value="XAF">FCFA (XAF - Afrique Centrale)</option>
@@ -180,14 +180,14 @@ export const SetupWizardPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-on-surface-variant mb-1.5 font-sans">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#6B6B6B] mb-1.5 font-sans">
                   Fuseau Horaire
                 </label>
                 <select
                   name="timezone"
                   value={formData.timezone}
                   onChange={handleChange}
-                  className="w-full bg-surface-lowest/90 border border-outline-variant/80 text-on-surface text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+                  className="w-full bg-surface-lowest/90 border border-[#E8E8EC]/80 text-[#0A0A0A] text-sm rounded-[8px] px-4 py-2.5 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
                 >
                   <option value="Africa/Abidjan">Afrique / Abidjan (GMT+0)</option>
                   <option value="Africa/Douala">Afrique / Douala (GMT+1)</option>
@@ -290,7 +290,7 @@ export const SetupWizardPage: React.FC = () => {
         )}
       </Card>
 
-      <div className="mt-8 text-xs text-on-surface-variant font-mono">
+      <div className="mt-8 text-xs text-[#6B6B6B] font-mono">
         YADEC Consulting • Architecte de Croissance • Version 1.0
       </div>
     </div>
