@@ -60,4 +60,65 @@ export class DataHubController {
       next(error);
     }
   }
+
+  // ═══════════════════════════════════════════════════════════
+  // GOOGLE ANALYTICS (GA4) OAUTH & DATA
+  // ═══════════════════════════════════════════════════════════
+
+  async getGoogleAnalyticsAuthUrl(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userId = req.user?.sub || 'default-user';
+      const authUrl = await dataHubService.getGoogleAnalyticsAuthUrl(req.tenantId!, userId);
+      res.json({ success: true, data: { authUrl } });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async handleGoogleAnalyticsCallback(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { code, redirectUri } = req.body;
+      const data = await dataHubService.handleGoogleAnalyticsCallback(req.tenantId!, code, redirectUri);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getGoogleAnalyticsStatus(req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = await dataHubService.getGoogleAnalyticsStatus(req.tenantId!);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async selectGoogleAnalyticsProperty(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { propertyId, propertyName } = req.body;
+      const data = await dataHubService.selectGoogleAnalyticsProperty(req.tenantId!, propertyId, propertyName);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async disconnectGoogleAnalytics(req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = await dataHubService.disconnectGoogleAnalytics(req.tenantId!);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async syncGoogleAnalyticsData(req: Request, res: Response, next: NextFunction) {
+    try {
+      const data = await dataHubService.syncGoogleAnalyticsData(req.tenantId!);
+      res.json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  }
 }

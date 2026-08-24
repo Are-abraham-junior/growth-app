@@ -14,6 +14,7 @@ import { AttributionEnginePage } from '../features/attribution/AttributionEngine
 import { RevenueForecastPage } from '../features/forecast/RevenueForecastPage.js';
 import { CopilotActionCenterPage } from '../features/copilot/CopilotActionCenterPage.js';
 import { GrowthCampaignManagerPage } from '../features/campaigns/GrowthCampaignManagerPage.js';
+import { GoogleAnalyticsCallbackPage } from '../features/data-hub/GoogleAnalyticsCallbackPage.js';
 import { UserRole } from '@yadec/shared';
 
 const ProtectedRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -33,7 +34,7 @@ const AdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 export const router = createBrowserRouter([
-  // Public auth routes
+  // Public auth & OAuth callback routes
   {
     path: '/auth/login',
     element: <LoginPage />,
@@ -41,6 +42,10 @@ export const router = createBrowserRouter([
   {
     path: '/setup',
     element: <SetupWizardPage />,
+  },
+  {
+    path: '/data-hub/callback/google-analytics',
+    element: <GoogleAnalyticsCallbackPage />,
   },
 
   // Authenticated App Shell routes

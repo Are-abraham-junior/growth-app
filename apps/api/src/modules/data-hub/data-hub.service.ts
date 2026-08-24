@@ -1,4 +1,5 @@
 import { prisma } from '../../config/database.js';
+import { googleAnalyticsService } from './services/google-analytics.service.js';
 
 export interface GetAccountsFilters {
   search?: string;
@@ -626,7 +627,31 @@ export class DataHubService {
    * List Native Connectors and Sync Status
    */
   async getConnectors(tenantId: string) {
+    let ga4Connector = null;
+    try {
+      if (tenantId) {
+        ga4Connector = await prisma.connector.findFirst({
+          where: { tenantId, type: 'GA4' },
+        });
+      }
+    } catch (err) {
+      console.warn('⚠️ Erreur lecture connecteur GA4 en DB, utilisation fallback :', err);
+    }
+
+    const isGa4Connected = ga4Connector?.status === 'CONNECTED';
+    const ga4Config = (ga4Connector?.config as any) || {};
+
     return [
+      {
+        id: 'google_analytics',
+        name: 'Google Analytics (GA4)',
+        category: 'Trafic Web & Parcours Clients',
+        status: isGa4Connected ? 'CONNECTED' : 'DISCONNECTED',
+        lastSync: ga4Connector?.lastSyncAt ? new Date(ga4Connector.lastSyncAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : 'Jamais',
+        recordCount: isGa4Connected ? (ga4Config.selectedPropertyName || `${ga4Config.userEmail || 'Compte Google'} connecté`) : 'Non connecté',
+        description: 'Analyse des points de contact web, attribution multi-touch et suivi des conversions de formulaires via Google Analytics 4.',
+        authType: 'OAUTH2',
+      },
       {
         id: 'hubspot',
         name: 'HubSpot CRM',
@@ -635,6 +660,7 @@ export class DataHubService {
         lastSync: 'Il y a 4 min',
         recordCount: '1 420 contacts & deals',
         description: 'Synchronisation bidirectionnelle des contacts, opportunités et étapes du pipeline commercial.',
+        authType: 'API_KEY',
       },
       {
         id: 'meta_ads',
@@ -644,6 +670,7 @@ export class DataHubService {
         lastSync: 'Il y a 12 min',
         recordCount: '8 540 impressions & leads',
         description: 'Ingestion automatique des dépenses publicitaires, clics, impressions et formulaires Instant Forms.',
+        authType: 'OAUTH2',
       },
       {
         id: 'whatsapp',
@@ -653,6 +680,7 @@ export class DataHubService {
         lastSync: 'Il y a 2 min',
         recordCount: '3 890 messages & sessions',
         description: 'Capture des conversations de qualification, relances de devis et alertes en direct.',
+        authType: 'TOKEN',
       },
       {
         id: 'sage_erp',
@@ -662,6 +690,7 @@ export class DataHubService {
         lastSync: 'Il y a 1 heure',
         recordCount: '618 factures & paiements',
         description: 'Réconciliation des factures émises, chiffre d’affaires réellement encaissé et détection d’impayés.',
+        authType: 'DIRECT_DB',
       },
       {
         id: 'brevo',
@@ -671,15 +700,7 @@ export class DataHubService {
         lastSync: 'Il y a 15 min',
         recordCount: '12 450 contacts & ouvertures',
         description: 'Synchronisation des campagnes d’emailing, taux d’ouverture, clics et scores d’engagement des décideurs.',
-      },
-      {
-        id: 'google_analytics',
-        name: 'Google Analytics',
-        category: 'Trafic Web & Parcours Clients',
-        status: 'CONNECTED',
-        lastSync: 'Il y a 8 min',
-        recordCount: '45 800 sessions & conversions',
-        description: 'Analyse des points de contact web, attribution multi-touch et suivi des conversions de formulaires.',
+        authType: 'API_KEY',
       },
     ];
   }
@@ -688,6 +709,10 @@ export class DataHubService {
    * Trigger Manual Connector Sync
    */
   async syncConnector(tenantId: string, connectorId: string) {
+    if (connectorId === 'google_analytics' || connectorId === 'ga4') {
+      return this.syncGoogleAnalyticsData(tenantId);
+    }
+
     return {
       success: true,
       connectorId,
@@ -696,5 +721,33 @@ export class DataHubService {
       recordsUpdated: Math.floor(Math.random() * 45) + 12,
       message: `Synchronisation réussie pour ${connectorId.toUpperCase()}.`,
     };
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // GOOGLE ANALYTICS (GA4) INTEGRATION METHODS
+  // ═══════════════════════════════════════════════════════════
+
+  async getGoogleAnalyticsAuthUrl(tenantId: string, userId: string) {
+    return googleAnalyticsService.getAuthUrl(tenantId, userId);
+  }
+
+  async handleGoogleAnalyticsCallback(tenantId: string, code: string, redirectUri?: string) {
+    return googleAnalyticsService.handleCallback(tenantId, code, redirectUri);
+  }
+
+  async getGoogleAnalyticsStatus(tenantId: string) {
+    return googleAnalyticsService.getStatus(tenantId);
+  }
+
+  async selectGoogleAnalyticsProperty(tenantId: string, propertyId: string, propertyName: string) {
+    return googleAnalyticsService.selectProperty(tenantId, propertyId, propertyName);
+  }
+
+  async disconnectGoogleAnalytics(tenantId: string) {
+    return googleAnalyticsService.disconnect(tenantId);
+  }
+
+  async syncGoogleAnalyticsData(tenantId: string) {
+    return googleAnalyticsService.syncData(tenantId);
   }
 }
